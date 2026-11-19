@@ -6,31 +6,32 @@ Shared reference for `write-story`, `write-bug`, `write-epic`, `write-initiative
 The Jira and Confluence MCP tools (`create_issue`/`update_issue`, `create_page`/`update_page`) take content as **pure CommonMark Markdown only**. The server converts it to wiki markup and then to Atlassian Document Format (ADF); it does not understand literal wiki markup (`h2.`, `{quote}`, `{code}`) or macros (`{panel:type=warning}...{panel}`) typed directly, those are stored as literal garbage text. Only write standard Markdown, never hand-write wiki markup or macros.
 
 ## Supported styling
-| Want | Write in Markdown | Renders as |
+| Want | Write in Markdown | Renders as / Scope |
 |---|---|---|
 | Heading | `## Heading` (levels 1-6) | Heading |
-| Bold | `**text**` | Entities / components |
+| Bold | `**text**` | Domain entities, components, and bullet anchors |
 | Italic | `*text*` or `_text_` | Emphasis |
-| Bold + italic | `***text***` | APIs / topics |
+| Bold + italic | `***text***` | APIs / domain topics (technical comments and design docs) |
 | Strikethrough | `~~text~~` | Strikethrough |
-| Inline code | `` `code` `` | Fields / variables / values |
-| Code block | fenced with a language tag | Code block with syntax highlighting |
+| Inline code | `` `code` `` | Fields, variables, config keys, values (technical comments and design docs) |
+| Code block | fenced with a language tag | Code or config examples (technical comments and design docs) |
 | Quote / callout | `> text` | Blockquote (also the panel substitute, see below) |
 | Bullet list | `* item` | Bullet list |
 | Numbered list | `1. item` | Ordered list |
 | Nested list | indent by 2 spaces | Nested list |
 | Table | GFM pipe table | Table |
-| Link | `[text](https://full/url)` | Link, always use the full browse URL |
+| Link | `[text](https://full/url)` | Link, always use the full browse URL (including Jira ticket keys) |
 | Horizontal rule | `---` | Divider |
 
 Never use checkbox syntax (`- [ ] item`), it does not render reliably in ADF; use plain bullets (`*`) for any list, including acceptance criteria, instead.
 
 ## Formatting choices for scannability
 ADF element choices that aid scanning:
+* Anchor every bullet item with a bold entity or concept (`* **Entity**: description...`), not whole bolded sentences or unanchored prose bullets.
 * Use `###` subheadings to break up a long `##` section instead of one dense block of text.
-* Bold only the term/field/entity that anchors a line (`**Component**: does X`), not whole sentences, over-bolding defeats scanning.
 * Use a table instead of prose whenever comparing 3+ items across the same attributes (environments, options, before/after).
-* Numbered lists only for steps that must happen in order (repro steps); bullets for everything else.
+* Use numbered lists (`1.`) strictly for sequential steps (repro or test steps); use bullets (`*`) for everything else.
+* Write `and` instead of `+` or `&` in prose, and avoid em dashes so Atlassian's Markdown converter does not drop or mangle characters.
 
 ## No panel macros, use a blockquote instead
 Panel macros (info/warning/success/error) are **not** supported through this Markdown path, whether typed as wiki markup (`{panel:type=warning}...{panel}`) or as GitHub-style alert blocks (`> [!WARNING]`); both are stored as literal text instead of a real panel. When a template says "use a warning panel" (e.g. the AI-generated disclaimer line), render it as a blockquote with a bold, emoji-led lead-in instead:
@@ -41,11 +42,13 @@ Panel macros (info/warning/success/error) are **not** supported through this Mar
 
 Swap the emoji/label for the intent: `ℹ️ Note`, `⚠️ Warning`, `✅ Success` / `Tip`, `🛑 Error`.
 
-## Rich media & attachments
+## Rich media and attachments
 Local file paths (e.g. `![alt](/local/path.png)`) do not work in Jira or Confluence, Atlassian servers can't reach your filesystem. Upload the image/diagram/screenshot via the MCP attachment tool first, then embed it using the attachment syntax (e.g. `!filename.png!`), never the local path.
 
 ## Pre-publish checklist (run during Self-review, before the Publish gate)
-* Plain CommonMark only — no wiki markup (`h2.`, `{quote}`) or panel macros (`{panel:...}`, `> [!WARNING]`) leaked into the draft.
-* No checkbox syntax (`- [ ]`) anywhere, including acceptance criteria — plain bullets only.
-* Every image/diagram/screenshot is uploaded via the MCP attachment tool and embedded with attachment syntax, never a local file path.
-* Every link uses the full browse URL, not a relative or local path.
+* **Plain CommonMark only**: no wiki markup (`h2.`, `{quote}`) or panel macros (`{panel:...}`, `> [!WARNING]`) leaked into the draft.
+* **Styling roles applied**: every bullet starts with a bold anchor (`* **Entity**: ...`), `###` breaks up long sections, tables are used for 3+ item comparisons, and numbered lists (`1.`) are used only for ordered steps.
+* **Safe characters and lists**: no checkbox syntax (`- [ ]`) anywhere (including acceptance criteria), no em dashes, and `and` is used instead of `+` or `&` in prose.
+* **Attachments uploaded**: every image/diagram/screenshot is uploaded via the MCP attachment tool and embedded with attachment syntax, never a local file path.
+* **Full browse URLs**: every link, including referenced Jira ticket keys (`[KEY-123](https://.../browse/KEY-123)`), uses the full browse URL, never a relative path, local path, or unlinked plain key.
+* **Stakeholder readability (Jira descriptions only)**: zero code identifiers (class/method/file names, endpoints, DB tables, repo names, enum constants) or architecture/implementation details in the ticket description; all technical context and testing configuration examples are placed in the Technical Comment instead.

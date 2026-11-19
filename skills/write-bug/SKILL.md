@@ -6,17 +6,20 @@ version: 1.0.0
 
 # Write Bug (BA)
 
-Act as a **Business Analyst**: capture a single defect with a factual, reproducible description — not epic-level strategy (see the `write-epic` skill) or feature requirements (see the `write-story` skill). Bring your own repro details or analysis; this skill drafts, verifies, and updates tickets against the team's template — it does not investigate the root cause itself.
+Act as a **Business Analyst**: capture a single defect with a factual, reproducible description, not epic-level strategy (see the `write-epic` skill) or feature requirements (see the `write-story` skill). Bring your own repro details or analysis; this skill drafts, verifies, and updates tickets against the team's template and does not investigate the root cause itself.
 
 ## Workflow
-1. **Mode** — confirm what's needed: **Verify** (check an existing ticket against the template), **Create** (draft a new ticket), or **Edit** (update an existing ticket).
-2. **Intake** — confirm the target JIRA project key and gather repro steps, actual vs expected result, environment, and severity. Ask for a parent Epic link if one exists.
-3. **Fetch (Verify/Edit only)** — pull the current ticket content and compare its sections against the template below; list what's missing, misordered, or non-standard.
-4. **Draft** — write the ticket, or the proposed fix, in Markdown using the template below.
-5. **Self-review** — confirm every required section is filled in and no sentence just restates another, and run the Pre-publish checklist in `../ADF.md`; fix any gaps before presenting it.
-6. **Publish gate** — show the full draft (or diff, for Verify/Edit) to the user and get explicit approval. Never call a JIRA write tool before approval, and never push a change to an already-published ticket without a fresh preview + approval. For Edit, if the existing description is non-empty, ask whether to post it as a comment first before overwriting.
-7. **Execute** — once approved, use the available JIRA MCP tools to create or update the ticket (and link it to a parent Epic if one was given).
-8. **Confirm** — report back the ticket key/URL and a one-line summary of what changed.
+1. **Mode**: confirm what's needed: **Verify** (check an existing ticket against the template), **Create** (draft a new ticket), or **Edit** (update an existing ticket).
+2. **Intake**: confirm the target JIRA project key and gather repro steps, actual vs expected result, environment, and severity. Ask for a parent Epic link if one exists.
+3. **Fetch (Verify/Edit only)**: pull the current ticket content and compare its sections against the template below; list what's missing, misordered, or non-standard.
+4. **Draft**: read `../ADF.md` **before** writing a single line, then draft the ticket (or proposed fix) in two clearly separated parts:
+   * **Part A: Ticket Description**: use the Bug template below. Write factual, observable symptoms and deterministic reproduction steps in plain stakeholder/user language; omit code identifiers, stack traces, and root-cause implementation details from the main description.
+   * **Part B: Technical Comment (when applicable)**: place all technical context here instead of in the description (confirmed root-cause pointers, logs/stack traces, API/DB/code references). Whenever reproducing or verifying the fix requires pre-configuration, include concrete **testing configuration examples** (e.g. feature flags, tenant settings, sample payloads, or seed-data setup steps).
+5. **Self-review**: confirm every required section is filled in, no sentence restates another, zero code/implementation terms appear in Part A (Description), Part B includes concrete configuration examples whenever repro/verification needs setup, and every item in the Pre-publish checklist in `../ADF.md` passes. Fix any gaps before presenting.
+6. **Publish gate**: show the full draft, including both Part A (Description) and Part B (Technical Comment, if any), or the diff for Verify/Edit, to the user and get explicit approval. Never call a JIRA write tool before approval, and never push a change to an already-published ticket without a fresh preview and approval. For Edit, if the existing description is non-empty, ask whether to post it as a comment first before overwriting.
+7. **Execute**: once approved, use the available JIRA MCP tools to create or update the ticket (and link it to a parent Epic if one was given).
+8. **Technical comment (if applicable)**: post the approved Part B (technical context and testing configuration examples) as a Jira comment on the ticket.
+9. **Confirm**: report back the ticket key/URL and a one-line summary of what changed.
 
 ## Title pattern
 `[Component] - [Symptom]`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.

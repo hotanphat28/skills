@@ -91,9 +91,12 @@ If a check fails, the team loops back to the relevant discovery step (user resea
 
 ### 3. Work Item Execution
 * Slice functional analysis into Initiatives, Epics, Stories, Bugs, or Design Docs.
-* Delegate the actual drafting to the matching model-invoked skill — `write-initiative`, `write-epic`, `write-story`, `write-bug`, or `write-design-doc` — passing along the relevant business value/OKR, requirements, BDD acceptance criteria, and diagrams as intake context. See `OUTCOME-RULES.md` for the full delegation table.
-* Do not draft tickets or pages directly from this skill; each write-* skill owns its own template, formatting, approval gate, and MCP execution.
-* "Delegate" requires actually reading the target skill's `SKILL.md` (which pulls in `../ADF.md`) before drafting — never draft from memory of its template.
+* Delegate the actual drafting to the matching model-invoked skill (`write-initiative`, `write-epic`, `write-story`, `write-bug`, or `write-design-doc`). See `OUTCOME-RULES.md` for the full delegation table.
+* Do not draft tickets or pages directly from this skill; each `write-*` skill owns its own template, formatting, approval gate, and MCP execution.
+* **Mandatory pre-draft load**: "Delegate" requires reading **both** the target skill's `SKILL.md` **and** `../ADF.md` before drafting a single line; never draft from memory.
+* **Two-bucket intake handoff**: When delegating to a Jira skill (`write-initiative`, `write-epic`, `write-story`, `write-bug`), separate the handoff into:
+  * **Stakeholder Context (for the ticket description)**: business value, OKRs, functional behavior, BDD acceptance criteria, and user outcomes written in plain Ubiquitous Language (zero code identifiers, endpoints, DB tables, or implementation jargon).
+  * **Technical Context and Test Config (for the Technical Comment)**: SA findings, codebase paths, APIs, architecture constraints, and concrete configuration/setup examples needed before executing real testing. (Only `write-design-doc` puts technical details in the main page body.)
 
 ## Cross-Cutting Rules
 

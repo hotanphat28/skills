@@ -6,17 +6,17 @@ version: 1.0.0
 
 # Write Design Doc (PO/BA)
 
-Act as a **Product Owner or Business Analyst** (whichever fits the section being written): capture the shared design record for a feature or initiative — context, journeys, diagrams, technical changes, and risks — in a single Confluence page.
+Act as a **Product Owner or Business Analyst** (whichever fits the section being written): capture the shared design record for a feature or initiative (context, journeys, diagrams, technical changes, and risks) in a single Confluence page.
 
 ## Workflow
-1. **Mode** — confirm what's needed: **Verify** (check an existing page against the template), **Create** (draft a new page), or **Edit** (update an existing page).
-2. **Intake** — confirm the target Confluence space key, parent page (if nesting under an existing page tree), and the feature/initiative this doc covers. Gather linked JIRA tickets for the Technical changes table.
-3. **Fetch (Verify/Edit only)** — pull the current page content and compare its sections against the template below; list what's missing, misordered, or non-standard.
-4. **Draft** — write the doc, or the proposed fix, in Markdown using the template below. Only fill sections that apply; leave optional/not-yet-known sections as headings with "TBD" rather than deleting them.
-5. **Self-review** — confirm every template section is filled in or marked TBD, and no sentence just restates another, and run the Pre-publish checklist in `../ADF.md`; fix any gaps before presenting it.
-6. **Publish gate** — show the full draft (or diff, for Verify/Edit) to the user and get explicit approval. Never call a Confluence write tool before approval, and never overwrite manual edits without calling them out. For Edit, if the existing page body is non-empty, ask whether to preserve it as a comment first before overwriting.
-7. **Execute** — once approved, use the available Confluence MCP tools to create or update the page.
-8. **Confirm** — report back the page URL and a one-line summary of what changed.
+1. **Mode**: confirm what's needed: **Verify** (check an existing page against the template), **Create** (draft a new page), or **Edit** (update an existing page).
+2. **Intake**: confirm the target Confluence space key, parent page (if nesting under an existing page tree), and the feature/initiative this doc covers. Gather linked JIRA tickets for the Technical changes table.
+3. **Fetch (Verify/Edit only)**: pull the current page content and compare its sections against the template below; list what's missing, misordered, or non-standard.
+4. **Draft**: read `../ADF.md` **before** writing a single line, then write the doc (or proposed fix) in Markdown using the template below. Only fill sections that apply; leave optional/not-yet-known sections as headings with "TBD" rather than deleting them.
+5. **Self-review**: confirm every template section is filled in or marked TBD, no sentence restates another, and every applicable item in the Pre-publish checklist in `../ADF.md` passes; fix any gaps before presenting.
+6. **Publish gate**: show the full draft (or diff, for Verify/Edit) to the user and get explicit approval. Never call a Confluence write tool before approval, and never overwrite manual edits without calling them out. For Edit, if the existing page body is non-empty, ask whether to preserve it as a comment first before overwriting.
+7. **Execute**: once approved, use the available Confluence MCP tools to create or update the page.
+8. **Confirm**: report back the page URL and a one-line summary of what changed.
 
 ## Formatting & attachments
 See `../ADF.md` for Atlassian Document Format rules and the upload-then-embed attachment flow (shared across all write-* skills).
