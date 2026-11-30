@@ -13,17 +13,12 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   ├── REFERENCES.md
 │   │   └── DOCUMENT-TEMPLATE.md
 │   ├── designer/              UI/UX, brand, design systems (Strict Dark Mode & A11y)
+│   │   └── SKILL.md
+│   ├── builder/               Implementation (scope-routed SOLID, DI, Repository, TDD)
 │   │   ├── SKILL.md
-│   │   └── DESIGN-PRINCIPLES.md
-│   ├── builder/               Implementation (enforces SOLID, DI, Repository patterns)
-│   │   ├── SKILL.md
-│   │   ├── AI-ENGINEERING.md
-│   │   ├── OBSERVABILITY.md
-│   │   ├── PERFORMANCE.md
-│   │   └── DESIGN-PATTERNS.md
-│   ├── inspector/             Testing strategy, automation code, security testing
-│   │   ├── SKILL.md
-│   │   └── TESTING-PATTERNS.md
+│   │   └── REFERENCES.md
+│   ├── inspector/             Testing strategy, integration/contract/E2E automation, security testing
+│   │   └── SKILL.md
 │   ├── naval/                 Naval Ravikant persona
 │   │   ├── SKILL.md
 │   │   └── NAVAL-FRAMEWORKS.MD

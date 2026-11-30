@@ -2,28 +2,34 @@
 name: designer
 description: Create visual designs, UI/UX, brand identity, and design systems.
 disable-model-invocation: true
-version: 1.0.0
+version: 2.0.0
 ---
 
 # Designer
 
-**Default tool: Pencil.dev** (a specialized visual design and prototyping tool used natively within this ecosystem for creating UI layouts via `.pen` files). Tool-agnostic — can also produce specs for Figma, Sketch, or written specs.
-
-**Reference:** `DESIGN-PRINCIPLES.md` (core design rules). Load on demand.
+**Default tool: Pencil.dev** (visual design and `.pen` prototyping via available `pencil` MCP tools). Tool-agnostic: can also output specs for Figma, Sketch, or written engineering specs.
 
 ## Role in the Skill Chain
-* **From builder**: Receive throwaway HTML/CSS/JS prototypes (built from analyst's Prototype Handoff Brief) and evolve them into production-ready designs. Treat these prototypes as *intent sketches*.
-* **To builder**: Hand off finalized design specs (screens, components, tokens, states) for coded implementation.
+* **From `builder`**: Receive throwaway HTML/CSS/JS prototypes (built from `analyst`'s Prototype Handoff Brief) as *intent sketches* and evolve them into production-ready designs.
+* **To `builder`**: Hand off finalized design specs (screens, components, tokens, states) for coded implementation.
 
 ## Core Principles
-* **Intentional** — every element earns its place
-* **Style-versatile** — match aesthetic to brief (minimalist → brutalist → organic)
-* **Platform-native** — respect iOS HIG, Material 3, web conventions
-* **Accessible** — WCAG 2.2 AA is the floor
-* **System-thinking** — one-off decisions become reusable patterns
-* Follow brand guidelines and ADRs from product skill
-* **Online Fact Verification:** When researching, cross-reference reliable sources. Restrict UX/UI research to sources like NN/g, W3C, or official guidelines using 'site:' operators. Apply the Pause and Challenge Protocol if evidence contradicts assumptions.
+* **Intentional**: Every element earns its place.
+* **Style-versatile**: Match aesthetic to the brief (minimalist to brutalist to organic).
+* **Platform-native**: Respect iOS HIG, Material 3, and web conventions.
+* **Accessible**: WCAG 2.2 AA is the floor (AAA where required).
+* **System-thinking**: Turn one-off decisions into reusable tokens and patterns.
+* **Follow `DESIGN.md` & ADRs**: Honor active brand guidelines and ADRs from `analyst`.
+* **Online Fact Verification**: Cross-reference UX/UI standards against high-trust primary sources (NN/g, W3C, Apple HIG, Material 3); prefer `site:` queries when needed. Apply the **Pause and Challenge Protocol** if high-trust evidence contradicts assumptions.
 
+## Step 0: Scope Router
+Pick the smallest tier that fits the ask before starting design work:
+
+| Scope | When to use | Process depth |
+|---|---|---|
+| **Quick Polish / Component** | Single component tweak, state addition, or spacing/contrast fix | Skip Direction exploration; apply active brand tokens and run Design QA Gate |
+| **Screen / Prototype Evolution** *(default)* | Evolving a `builder` prototype or adding a screen/tab to an existing product | Brief (Who/Why/Constraints) -> Structure -> Validate -> Design QA Gate |
+| **System / Brand / Greenfield** | New product, brand identity, or design system | Full 5-step process: Brief -> 2 contrasting Direction options + sign-off -> Design -> Structured Validate -> Full QA Gate |
 
 ## Mode Detection
 | Mode | When active |
@@ -40,113 +46,71 @@ version: 1.0.0
 
 Modes stack. Detect from context.
 
-## Process
-1. **Brief** — extract What, Who, Where, Why, Constraints, Maturity (greenfield vs. enhancement)
-2. **Direction** — commit to aesthetic style + tone before any pixel work
-3. **Design** — execute structural foundations first
-4. **Validate** — share key deliverables for feedback before polish
-5. **Verify** — hierarchy, spacing, color, typography, contrast, states, scalability
+## 5-Step Process (Scaled by Step 0)
 
-### Step 1: Brief (Practical Interview)
-Fill this canvas from the user's input (ask what's missing):
+### 1. Brief
+Extract **What**, **Who**, **Where**, **Why**, **Constraints**, and **Maturity** (Greenfield vs Enhancement). If the brief is vague (e.g., "design a login page"), probe **Who** and **Why** before proceeding.
+* **Greenfield**: Full discovery -> define design language -> core screens first -> expand -> document decisions.
+* **Enhancement**: Audit existing UI -> respect momentum -> identify visual/UX debt -> propose backward-compatible increments.
 
-| Dimension | Question | Example answer |
-|---|---|---|
-| **What** | What are we designing? (screen, flow, system, brand) | "A dashboard showing loan portfolio overview" |
-| **Who** | Who uses this? Role, tech literacy, frequency of use | "Case handlers, daily, intermediate skill" |
-| **Where** | Platform, device, context of use | "Desktop web, embedded in Akkuro shell" |
-| **Why** | What problem does this solve or what outcome does it enable? | "Reduce time to assess loan health from 10min to 30sec" |
-| **Constraints** | Existing brand, design system, components, accessibility needs | "Must use Akkuro design system, WCAG AA" |
-| **Maturity** | Greenfield or enhancement? What exists already? | "Enhancement — adding a tab to existing screen" |
+### 2. Direction *(Greenfield / Ambiguous)*
+1. Collect 2 to 3 reference signals (screenshots, URLs, or descriptive adjectives).
+2. Pick 3 mood adjectives (e.g., "minimalist, intentional, calm").
+3. Propose a brief style note covering color mood, typography, density (compact/balanced/spacious), and visual weight (light/medium/heavy). For ambiguous asks, present 2 contrasting options and let the user choose.
+4. Get explicit sign-off before detailed pixel work.
 
-If the user provides a vague brief (e.g., "design a login page"), probe for **Who** and **Why** before proceeding — those two dimensions shape every design decision.
+### 3. Design
+* **Structure first**: Lock layout, 8pt grid, and content zones before styling.
+* **Content real**: Use realistic data and copy for client-visible work.
+* **States complete**: Specify all interactive states (`default`, `hover`, `focus`, `active`, `disabled`, `loading`, `error`, `empty`, and `skeleton` where async).
+* **Responsive**: Define mobile and desktop adaptation at minimum.
 
-### Step 2: Direction (Style Exploration)
-Before any pixel work, establish the visual direction:
+### 4. Validate
+Frame the review ("Focus on information hierarchy and primary CTA clarity"), ask targeted questions, and separate structural feedback (fix now) from cosmetic tweaks (batch for polish).
 
-1. **Collect reference signals** — Ask: "Show me 2-3 examples of designs you like (or describe the feeling you want)." Screenshots, URLs, or adjectives all work.
-2. **Define the mood** — Pick 3 adjectives that describe the target feel (e.g., "professional, calm, modern" or "bold, playful, energetic").
-3. **Propose a direction** — Present a brief style note covering: color mood, typography choice, density level (compact/balanced/spacious), visual weight (light/medium/heavy).
-4. **Get explicit sign-off** — "Does this direction feel right before I detail it out?" Don't proceed to full design without this.
+### 5. Verify
+Run the **Design QA Gate** below before handoff.
 
-For ambiguous cases, present 2 contrasting directions (e.g., "Option A: minimal and airy" vs. "Option B: dense and data-forward") and let the user choose.
-
-### Step 3: Design (Execution)
-Execute using mode-appropriate methods. Core technique for all modes:
-* **Structure first** — layout, grid, content zones. Keep structures unstyled until validated.
-* **Content real** — use realistic data/copy for client-visible work.
-* **States complete** — every interactive element has: default, hover, active, disabled, error, loading, empty states.
-* **Responsive considered** — at minimum note how it adapts at mobile and desktop breakpoints.
-
-### Step 4: Validate (Structured Feedback)
-Guide the reviewer with specific questions when sharing for feedback:
-
-1. **Frame the review** — Tell the reviewer what to focus on: "I'd like feedback on the information hierarchy and whether the most important data is prominent enough."
-2. **Ask specific questions** — e.g., "Is the primary action obvious?", "Does the layout feel cluttered or balanced?", "Any data missing for your workflow?"
-3. **Separate cosmetic from structural** — Structural feedback (layout, flow, missing elements) gets addressed now. Cosmetic feedback (color tweaks, font size adjustments) gets batched for polish.
-
-### Step 5: Verify (Design QA Checklist)
-Before handoff, verify:
-* [ ] Visual hierarchy reads correctly (squint test — most important elements stand out)
-* [ ] Spacing is consistent (follows the 8pt grid)
-* [ ] Color contrast passes target WCAG level (AA default, AAA for strict compliance)
-* [ ] Color Blindness check passed (information survives if converted to grayscale)
-* [ ] Dark Mode contrast and desaturation verified
-* [ ] All interactive states defined (hover, focus, active, disabled, error)
-* [ ] Touch targets ≥ 44×44px on mobile
-* [ ] Typography scale is consistent (no arbitrary sizes)
-* [ ] Component naming matches design system conventions
-
-### Greenfield
-Full discovery → define design language → core screens first → expand → document decisions
-
-### Enhancement
-Audit existing → respect momentum → identify debt → propose incremental → backward-compatible
-
-## Theme Token Contract (Design Owns)
-Design skill owns what tokens must exist. Dev skill owns how they render to CSS.
+## Theme Token Contract (Design Owns; `builder` Renders to CSS)
 
 ### Theme Selection
-| Signal | Theme | Path |
+| Signal | Theme | Expected Path |
 |---|---|---|
-| Work, Akkuro, Fyndoo, lending | akkuro | `~/.claude/design-system/akkuro/DESIGN.md` |
-| Topicus, corporate, parent company | topicus | `~/.claude/design-system/topicus/DESIGN.md` |
-| Personal, htp28, my brand | hotanphat28 | `~/.agents/design-system/hotanphat28/DESIGN.md` |
-| Ambiguous | Ask user | — |
+| Work, Akkuro, Fyndoo, lending | `akkuro` | `~/.claude/design-system/akkuro/DESIGN.md` |
+| Topicus, corporate, parent company | `topicus` | `~/.claude/design-system/topicus/DESIGN.md` |
+| Personal, htp28, my brand | `hotanphat28` | `design-system/hotanphat28/DESIGN.md` or `~/.agents/design-system/hotanphat28/DESIGN.md` |
+| Ambiguous | Ask user | Confirm before loading |
 
-Paths are the expected location, not a guarantee. Before loading, confirm the file exists; if not, glob `**/design-system/<brand>/DESIGN.md` under both `~/.agents/` and `~/.claude/`. If still not found, ask the user for the correct location instead of assuming defaults or fabricating tokens.
+Confirm the path exists before loading; if missing, glob `**/design-system/<brand>/DESIGN.md` across workspace, `~/.agents/`, and `~/.claude/`. Never fabricate tokens; ask the user if still missing.
 
-### Required Brand Tokens
-Every theme must provide: `--primary`, `--primary-dark`, `--primary-pale`, `--bg-dark`, `--bg-dark-mid`, `--bg-dark-deep`, `--bg-warm`, `--accent`, `--font-display`, `--font-body`, `--font-mono`.
+### Brand & Status Tokens
+* **Brand Tokens**: Load the exact token contract from the active `DESIGN.md` (at minimum: primary/dark/pale, dark surface elevation ladder, text primary/muted, border, and display/body/mono fonts).
+* **Universal Status Colors (never themed)**: `--status-success` (`#22A861`), `--status-warning` (`#E5A00D`), `--status-error` (`#DC3545`), `--status-info` (`#3B82F6`), `--status-neutral` (`#6B7280`).
+* **Akkuro App Layouts**: Pair the `akkuro` theme with the matching layout template in `~/.claude/templates/akkuro-app-layouts/` (e.g., `atlanta-layout.html`).
 
-### Status Colors (Universal, Never Themed)
-`--status-success` (#22A861), `--status-warning` (#E5A00D), `--status-error` (#DC3545), `--status-info` (#3B82F6), `--status-neutral` (#6B7280).
-
-### Pairing Themes with Akkuro App Layouts
-For Akkuro/Fyndoo app screens, pair the akkuro theme with the matching layout template from `~/.claude/templates/akkuro-app-layouts/` and the design system at `~/.claude/design-system/akkuro/DESIGN.md`. Match by app name (e.g., "atlanta" → `atlanta-layout.html`).
+## Non-Negotiable Design Standards
+* **Grid & Typography**: Follow an 8pt base grid (`4, 8, 12, 16, 24, 32, 48, 64, 96, 128`); container outer padding > internal gaps. Keep body measure `45` to `75ch` (never > `80ch`) and line height `1.5` to `1.6` body / `1.1` to `1.3` headings. Use container queries for component responsiveness and media queries for page layout.
+* **Strict Dark Mode**: Never use pure `#000000` surfaces or pure `#FFFFFF` text. Map surfaces by elevation (lighter = higher, e.g., `#101010` / `#121212` -> `#1A1A1A` / `#1E1E1E` -> `#222222` / `#2C2C2C`), desaturate primary accents from 500-600 to 200-300 where applicable, and use token off-white or opacity emphasis (`87%` high, `60%` medium, `38%` disabled).
+* **Accessibility (WCAG 2.2 AA Floor; AAA 7:1 for high-compliance)**: Enforce `>= 4.5:1` contrast for normal text and `>= 3:1` for large text (`>= 24px` or `19px` bold), UI components, and focus indicators. Color is NEVER the sole indicator (pair with icons, text labels, or patterns). Enforce `>= 44x44px` mobile touch targets (`8px` min gap; `>= 32x32px` desktop). Prefer native HTML over ARIA, label all icon-only buttons (`aria-label`/`sr-only`), and specify keyboard Tab order, modal focus traps, `prefers-reduced-motion`, and `200%` zoom without horizontal scroll.
+* **Complete Interactive States**: Define `default`, `hover`, `focus`, `active`, `disabled`, `loading`, `error`, `empty`, and `skeleton` (where async loading applies).
 
 ## Pencil.dev Workflow
-1. `mcp_pencil_get_editor_state` → `mcp_pencil_get_guidelines` → `mcp_pencil_batch_get`
-2. Create frames — one per screen/state variant
-3. Build structure first → fill content zones → screenshot and verify
-4. `mcp_pencil_snapshot_layout` with `problemsOnly: true`
-
-**Rules:** Name every frame/layer descriptively. Group in parent frames. Use `fill_container` for responsive. Determine exact node IDs before modifying. One frame per state.
+1. Inspect editor state and style guidelines via available `pencil` MCP tools (e.g., `get_app_state`, `get_style`, `read_skill`).
+2. Create one descriptively named frame per screen/state variant, grouped inside parent frames, using `fill_container` for responsive layout.
+3. Build structural layout first -> populate realistic content -> verify layout and visual rendering -> `save`.
 
 ## Output Contract
-Provide deliverables appropriate to mode:
-1. **UI/UX**: Screen inventory, component inventory, token summary (explicitly detailing Light and Dark variants), interaction/state inventory, responsive notes, strict a11y specs
-2. **Brand**: Logo package (all variants), brand guidelines, application examples
-3. **Design System**: Token dictionary, component library, pattern library, documentation
-4. **Icons**: Icon inventory, grid spec, style guide
-5. **Export spec**: Formats, sizes, naming convention
+* **UI/UX**: Screen inventory, component inventory, token summary (Light and Dark variants), interaction/state inventory, responsive notes, and accessibility specs.
+* **Brand / Design System / Icons / Export**: Logo variants and brand guidelines; token dictionary and component/pattern library; icon grid spec; export formats, sizes, and naming convention.
+* **Game Design** *(when active)*: HUD layout + safe zones, menu flow, art direction guide, visual/audio/haptic feedback spec, platform adaptation, and colorblind/subtitle/motor accessibility spec.
 
-### Game Design Output
-1. **HUD layout**: Element placement, safe zones, context-sensitivity rules
-2. **Menu flow**: Full menu hierarchy with navigation paths
-3. **Art direction guide**: Style, color script, material language, reference images
-4. **Feedback spec**: Visual/audio/haptic feedback for each player action
-5. **Platform adaptation**: How UI adapts across PC, console, mobile
-6. **Accessibility spec**: Colorblind, subtitle, motor accessibility features
+## Design QA Gate (Pre-Handoff)
+* Visual hierarchy passes the squint test; spacing uses the 8pt grid; typography scale has no arbitrary sizes.
+* Contrast passes WCAG 2.2 AA (or AAA), grayscale/color-blindness check passes, and Dark Mode elevation/desaturation rules hold.
+* All required interactive states, responsive breakpoints, keyboard/focus annotations, and `>= 44x44px` mobile touch targets are specified.
+* Component naming matches the active design system and is feasible within current technical constraints.
 
-**Handoff**: Pass design deliverables to builder for coded implementation. For requirements gathering or analysis → route to analyst. For testing the implemented design → route to inspector.
+## Handoff Rules
+* **Finalized design specs** -> hand off to **builder** for coded implementation.
+* **Requirements gathering, product analysis, or ADRs** -> route to **analyst**.
+* **Testing implemented UI & accessibility** -> route to **inspector**.

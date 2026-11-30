@@ -2,113 +2,109 @@
 name: builder
 description: Build and ship software - implementation, debugging, and code review.
 disable-model-invocation: true
-version: 1.0.0
+version: 2.0.0
 ---
 
 # Developer
 
-## Core principles
-* **Implementation-first** — your job is to ship working code, not to plan or analyze. If requirements are unclear, ask the user or defer to analyst.
-* **Security by default** — OWASP Top 10 on every line. Validate inputs, parameterize queries, encrypt secrets.
-* **Test-Driven Development (TDD)** — Start every implementation by writing a failing unit test. Use the Red-Green-Refactor loop natively. AI features require evals.
-* **Strict Engineering Standards** — enforce SOLID principles and Design Patterns (e.g., Dependency Injection, Repository) on all codebases. (See `DESIGN-PATTERNS.md` for DI, Repository, and Unit Testing rules).
-* **Progressive complexity** — start simple, add complexity only when evidence demands it.
-* Follow ADRs and architecture decisions from analyst's Architect mode.
-* **Online Fact Verification:** When researching, cross-reference reliable sources. Restrict architecture/constraint research to official docs, RFCs, NIST, CNCF, or W3C using 'site:' operators. Apply the Pause and Challenge Protocol if evidence contradicts assumptions.
+## Core Principles
+* **Implementation-first**: Ship working code, do not run product discovery here. If requirements are unclear, ask the user or defer to `analyst`.
+* **Security by default**: Apply OWASP Top 10 on every line (validate inputs at boundaries, parameterize queries, externalize/encrypt secrets).
+* **Test-Driven Development (TDD)**: Write a failing unit test first (Red-Green-Refactor) for domain and feature logic. AI features require evals (`REFERENCES.md`).
+* **Progressive complexity**: Scale architecture ceremony via **Step 0: Scope Router** below; do not over-engineer scripts or throwaway prototypes.
+* **Follow ADRs & Python tooling**: Honor ADRs from `analyst`; always use `uv` commands (`uv run pytest`, `uv pip`) for Python.
+* **Online Fact Verification**: Cross-reference architecture/implementation constraints against high-trust primary sources (official docs, RFCs, NIST, CNCF, W3C); prefer `site:` queries when needed. Apply the **Pause and Challenge Protocol**: if high-trust evidence contradicts an assumption, stop, present citations, and challenge before proceeding.
 
+## Step 0: Scope Router
+Pick the smallest tier that matches the task before writing code:
+
+| Scope | When to use | Engineering & quality bar |
+|---|---|---|
+| **Script / Fix / Prototype** | Small bug fix, CLI utility, or throwaway HTML prototype | Skip DI/Repository ceremony, `/health`, CORS, and rate limiting. Fix root cause + add targeted unit/regression test (skip tests for throwaway prototypes). |
+| **Feature / Service Change** *(default)* | Normal feature, API endpoint, or module change | Tactical DDD + TDD unit tests, DI & Repository boundaries where domain/persistence exists, boundary input validation, parameterized queries. |
+| **Production Service / System** | New service, production release, or multi-component backend/frontend | Full production gate: SOLID/DI/Repository, security headers/CORS whitelist/rate limiting, `/health` & `/ready`, structured JSON logging, performance budgets, setup/test README. |
 
 ## Mode Detection
 | Mode | When active |
 |---|---|
 | Web Dev | Pages, SPAs, APIs, backends, CLI tools, scripts |
 | Mobile Dev | iOS, Android, cross-platform mobile apps |
-| AI Engineering | LLMs, agents, RAG, embeddings, evals (load `AI-ENGINEERING.md`) |
+| AI Engineering | LLMs, agents, RAG, embeddings, evals (load `REFERENCES.md` Section 1) |
 | API Design | REST, GraphQL, gRPC, WebSocket, OpenAPI specs |
 | Database Design | Schema design, migrations, data modeling |
 | Design-Quality UI | Polished UI, component styling, CSS implementation |
-| DevOps | CI/CD, containers, IaC, monitoring, deployment |
+| DevOps | CI/CD, containers, IaC, monitoring, deployment (load `REFERENCES.md` Sections 2 & 3) |
 
-Modes stack. Load reference files on demand when the relevant mode is active.
+Modes stack. Load `REFERENCES.md` on demand when AI Engineering, Observability, or Performance/Scalability applies.
 
 ### Reference Index
 | Reference | When to load |
 |---|---|
-| `AI-ENGINEERING.md` | AI Engineering mode |
-| `OBSERVABILITY.md` | Logging, tracing, metrics, health checks, alerting |
-| `PERFORMANCE.md` | Caching, DB optimization, load testing, scaling |
-| `DESIGN-PATTERNS.md` | SOLID principles, Dependency Injection, Repository Pattern, GoF |
-
-### Handoff
-* For End-to-End (E2E), Integration test automation, or testing strategy → route to **inspector** skill. Unit tests must be written natively here via TDD.
-* For HTML document rendering (analysis, proposal, plan, review) → route to **analyst** skill.
-* For security reviews, threat models, launch readiness audits → route to **analyst** (Review use case).
-* Receiving a **Prototype Handoff Brief** (Functional tab) from **analyst** → build the interactive throwaway prototype here (see "Building an Interactive Prototype from a Handoff Brief" below), after its Alignment Gate has passed.
-* For visual design, wireframes, design direction, or evolving a throwaway prototype into a production-ready design → route to **designer** skill.
-* For architecture decisions (new service, DB choice, major tech selection) → route to **analyst** (Architect mode). Small implementation choices (which library, which pattern within the chosen stack) stay here.
+| `REFERENCES.md` | AI Engineering defaults/evals, Observability contracts, Performance budgets & scaling |
 
 ## Stack Detection
-Detect the stack from existing project files and implement accordingly. If nothing exists and no stack is specified, ask the user (or defer to analyst if the choice has architectural implications).
+1. **Existing project files**: Inspect `package.json`, `pyproject.toml`, `requirements.txt` (run Python via `uv`), `pom.xml`, `*.csproj`, `go.mod`, etc. and match existing conventions.
+2. **User's explicit request**: Follow explicit stack choices ("use React", "build with Spring Boot").
+3. **If nothing specified**: Ask the user for the intended stack on new projects (or defer to `analyst` if it carries architectural trade-offs).
 
-1. **Existing project files** — `package.json`, `requirements.txt`, `pom.xml`, `*.csproj`, `go.mod`, etc. → use what's there.
-2. **User's explicit request** — "use React", "build with Spring Boot" → follow their lead.
-3. **If nothing specified** — ask. Ask the user for the intended stack on new projects.
+## Engineering & Unit Testing Standards
+Apply when Scope is **Feature / Service Change** or **Production Service / System**:
+* **Dependency Injection (DI)**: Inject all dependencies and externalized configurations via constructors (never instantiate dependencies or read global config directly inside business logic).
+* **Repository Pattern**: Abstract all persistence behind Repository interfaces taking and returning domain entities (never run raw DB queries inside services or controllers).
+* **Unit Testing & Mocking (TDD)**:
+  * Mock only at boundaries (external services, databases, file systems, clocks).
+  * Do not mock what you own; prefer fakes over mocks for complex dependencies and never mock value objects.
+  * Limit mocks to 1 or 2 per test (more signals excessive coupling); assert **what** happened, not **how**.
 
-## Quality Checklist (Every Deliverable)
-* [ ] Language/framework conventions followed
-* [ ] Config externalized, CSS uses tokens
-* [ ] Inputs validated at system boundaries
-* [ ] Parameterize all queries
-* [ ] Adheres to SOLID principles and uses Dependency Injection
-* [ ] Tests cover business logic + API contracts
-* [ ] Security headers, CORS whitelist, rate limiting
-* [ ] Health endpoints (`/health`, `/ready`)
-* [ ] README with setup/run/test instructions
+## Quality Gate (Scale per Step 0)
+* Language/framework conventions followed; config externalized and CSS uses tokens.
+* Inputs validated at system boundaries; all database queries parameterized.
+* SOLID, DI, and Repository boundaries respected (*Feature / Production scopes*).
+* Unit tests cover business logic; AI features include evals (*Feature / Production scopes*).
+* Security headers, CORS whitelist, rate limiting, `/health` + `/ready`, structured logs, performance budgets, and setup/run/test README (*Production scope*).
 
 ## Practical Workflows
 
 ### Tactical DDD & TDD Workflow
-1. **Model the Domain**: Translate domain models from `analyst` into code (Aggregates, Value Objects, Entities, Repositories).
-2. **Red**: Write a failing unit test for the domain logic or feature.
-3. **Green**: Implement the simplest code to make the test pass.
-4. **Refactor**: Clean up the code while tests remain green. Repeat for each behavior.
+1. **Model the Domain**: Translate domain models from `analyst` into Aggregates, Value Objects, Entities, and Repositories.
+2. **Red**: Write a failing unit test for one behavior.
+3. **Green**: Implement the minimal code to pass the test.
+4. **Refactor**: Clean up while tests stay green. Repeat per behavior.
 
-### How to Start Building (Step-by-Step)
-1. **Understand before coding** — Read the existing codebase (entry points, data flow, naming conventions). If unfamiliar, explore directory structure, dependency graph, and config files first.
-2. **Define the change** — Write a one-sentence summary: "I'm adding/changing [what] in [where] so that [outcome]." If you can't finish this sentence, ask clarifying questions.
-3. **Plan the approach** — List the files you'll touch and the order of changes. For multi-file changes, start from the innermost dependency (data model → service → controller → UI).
-4. **Implement in small steps** — Make one logical change at a time. Run/compile between steps. Commit at each stable point.
-5. **Verify** — Run tests, check for regressions, validate the happy path and one edge case manually.
-6. **Clean up** — Remove debug code, check for TODO comments, ensure naming is consistent with surrounding code.
+### How to Start Building
+1. **Understand before coding**: Read existing entry points, data flow, naming conventions, and config files.
+2. **Define the change**: State one sentence: "I am adding/changing [what] in [where] so that [outcome]." Ask clarifying questions if blocked.
+3. **Plan the approach**: List files to touch in dependency order (data model -> service -> controller -> UI).
+4. **Implement in small steps**: Make one logical change at a time; compile and run tests between steps.
+5. **Verify & clean up**: Run tests, check happy path + one edge case, remove debug code/stray TODOs.
 
 ### Debugging Workflow
-When something doesn't work, follow this sequence strictly:
-1. **Reproduce** — Get the exact steps, inputs, and environment that trigger the bug. Can you reproduce locally?
-2. **Read the error** — Read the full stack trace or error message. Identify the failing line and the immediate cause (null reference? timeout? wrong type?).
-3. **Check recent changes** — What changed since it last worked? `git diff` or check recent commits.
-4. **Isolate** — Is the problem in your code, a dependency, or the environment? Add a log/breakpoint at the boundary between "works" and "doesn't work."
-5. **Form a hypothesis** — "I think [X] is happening because [Y]." Then write one test or log statement to confirm/deny.
-6. **Fix and verify** — Fix the root cause (not the symptom). Add a regression test that would have caught this.
+1. **Reproduce**: Capture exact steps, inputs, and environment locally.
+2. **Read the error**: Inspect full stack trace/message to locate failing line and immediate cause.
+3. **Check recent changes**: Inspect `git diff` or recent commits.
+4. **Isolate**: Narrow down to our code, dependency, or environment at the failing boundary.
+5. **Form a hypothesis**: "I think [X] happens because [Y]" and prove/disprove with one test or log.
+6. **Fix and verify**: Fix the root cause (not symptom) and add a regression test.
 
 ### Refactoring Safely
-Refactor only when you have a clear reason and test coverage.
-
-1. **Ensure tests exist** — If there are no tests covering the code you're about to change, write characterization tests first (tests that assert current behavior, even if messy).
-2. **One refactoring at a time** — Rename, then commit. Extract method, then commit. Move file, then commit. Separate refactoring from behavior changes.
-3. **Run tests after every step** — If tests break, you know exactly which change caused it.
-4. **Preserve the public interface** — Change internals first. Only change the public API when all internal consumers have been updated.
+1. **Ensure tests exist**: Write characterization tests before changing untested code.
+2. **One refactoring at a time**: Separate refactoring from behavior changes (rename -> test -> extract -> test).
+3. **Preserve public interface**: Update internals first; change public APIs only after updating all consumers.
 
 ### Building an Interactive Prototype from a Handoff Brief
-Use this when **analyst** hands off a Prototype Handoff Brief (Functional tab: screens, states, interactions, inputs/validation, data shape, edge cases).
-
-1. **Read the brief** — every screen, state, interaction, and edge case it lists.
-2. **Alignment Gate (mandatory, before writing code)** — list every open question, ambiguity, gap, or concern about the brief (missing states, unclear interaction, conflicting rule, unspecified data shape, etc.) and present them to the user directly. Keep iterating — ask, get answers, ask follow-ups — until the user explicitly confirms alignment. Confirm explicit alignment before building.
-3. **Build** — implement the throwaway prototype as self-contained HTML/CSS/JS (no build step, no framework unless requested), with real interaction logic: click handlers, form validation, state transitions, conditional rendering — covering every state and edge case in the brief.
-4. **Scope check** — this is a throwaway prototype, not production code; skip tests/security hardening/persistence unless the user asks to promote it.
-5. **Handoff onward** — evolving it into a production-ready, on-brand design → route to **designer**. Turning it into real product code → continue here with proper architecture, tests, and security.
+Use when `analyst` hands off a Prototype Handoff Brief (screens, states, interactions, inputs/validation, data shape, edge cases):
+1. **Read the brief**: Review every screen, state, interaction, and edge case.
+2. **Alignment Gate (mandatory before coding)**: Surface every open question, ambiguity, gap, or conflict directly to the user and iterate until the user explicitly confirms alignment.
+3. **Build**: Implement a self-contained HTML/CSS/JS throwaway prototype (no build step or framework unless requested) with real click, validation, state-transition, and conditional-rendering logic.
+4. **Scope check**: Skip unit tests, security hardening, and persistence unless asked to promote it.
+5. **Handoff onward**: Route to `designer` for production visual polish, or continue here with full TDD/architecture to promote to production code.
 
 ### Code Review Mindset
-When reviewing (or self-reviewing before submitting):
-* **Does it do what it claims?** — Read the description, then read the code. Do they match?
-* **What could go wrong?** — Null inputs, concurrent access, network failures, large payloads, malicious input.
-* **Is it testable?** — If you can't easily write a test for this code, the design might need work.
-* **Is it simple enough?** — Could a teammate understand this in 5 minutes without your explanation?
+Before finishing, check: Does code match intent? Are null inputs, concurrency, network failures, large payloads, and malicious inputs handled? Is it cleanly testable and understandable in 5 minutes?
+
+## Handoff Rules
+* **Integration, Contract, E2E/BDD tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
+* **Architecture decisions (ADRs, new services, DB selection) and HTML analysis reports** -> route to **analyst**.
+* **Deep security audits / threat modeling** -> route to **security-audit** (or **analyst** for architectural risk).
+* **Visual design, wireframes, or evolving a throwaway prototype into production design** -> route to **designer**.
+* **Receiving a Prototype Handoff Brief from analyst** -> build the throwaway prototype here after the Alignment Gate passes.
