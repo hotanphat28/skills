@@ -1,7 +1,7 @@
 # Document Template Library
 
 ## General Guidance
-All generated documents MUST follow a 6-dimension tabbed structure to ensure consistent coverage, unless specifically generating a 'Light' mode document (linear, no tabs).
+All generated documents MUST follow either a **Light** mode (linear, no tabs - only the Generic Card / Reference Table components that answer the ask) or the **Standard/Deep** 6-dimension tabbed structure:
 1. **Context**: Problem/vision, scope, stakeholders, personas.
 2. **Business**: Impact, metrics, cost-benefit, OKRs.
 3. **Functional**: User flows, requirements, prototype handoff briefs, stories.
@@ -10,7 +10,7 @@ All generated documents MUST follow a 6-dimension tabbed structure to ensure con
 6. **Action**: Roadmap, next steps, migration plan, decisions.
 
 ## Tab → Component Mapping (fixed, do not reorder)
-Assign analysis output to tabs using this table, in the listed top-to-bottom order. This is the single source of truth for placement — only fall back to freely "choosing" a component for content that genuinely fits none of these rows.
+Assign analysis output to tabs using this table, in the listed top-to-bottom order. This is the single source of truth for placement: only fall back to freely choosing a component for content that genuinely fits none of these rows.
 
 | Tab | Content (in order) | Component |
 |---|---|---|
@@ -23,8 +23,8 @@ Assign analysis output to tabs using this table, in the listed top-to-bottom ord
 | Functional | Requirements, BDD acceptance criteria, business rules/edge cases | Generic Card or Reference Table |
 | Functional | Prototype Handoff Brief (per screen) | Prototype Handoff Brief Container |
 | Technical | Bounded contexts, NFRs, ubiquitous language glossary | Generic Card or Reference Table |
-| Technical | Flowchart/BPMN, Data Flow, Sequence, Domain Model diagrams, Component diagram (optional), AS-IS/TO-BE comparison diagram | Diagram Container |
-| Technical | ADRs | ADR / Collapsible Details (fields per `ARCHITECT.md` ADR Template) |
+| Technical | Flowchart and Sequence diagrams (required), AS-IS/TO-BE comparison diagram; BPMN, Data Flow, Domain Model, Component diagrams (only if requested) | Diagram Container |
+| Technical | ADRs | ADR / Collapsible Details (fields per `REFERENCES.md` ADR Template) |
 | Assessment | Gap analysis (AS-IS vs TO-BE summary), tech debt grades | Generic Card or Reference Table |
 | Assessment | Constraint mapping, assumption mapping, risks | Reference Table |
 | Assessment | Validation Gate rationale (Desirability/Viability/Feasibility) | Generic Card |
@@ -181,14 +181,14 @@ Use this shell as the foundation for the document. Insert the generated content 
 <div class="card">
     <h3 style="margin-top: 0;">Prototype Handoff Brief: {{SCREEN_NAME}}</h3>
     <div class="mock-ui">
-        <!-- This is a written brief for builder to build — do NOT render the actual UI here -->
+        <!-- This is a written brief for builder to build; do NOT render the actual UI here -->
         <p><strong>Purpose:</strong> {{SCREEN_PURPOSE}}</p>
         <p><strong>States:</strong> {{STATES_LIST}} (e.g., empty, loading, populated, error)</p>
-        <p><strong>Interactions / JS behavior:</strong> {{INTERACTION_BEHAVIOR}} (what happens on click, submit, hover, validation, etc. — precise enough to build without further clarification)</p>
+        <p><strong>Interactions / JS behavior:</strong> {{INTERACTION_BEHAVIOR}} (what happens on click, submit, hover, validation, etc., precise enough to build without further clarification)</p>
         <p><strong>Inputs & validation:</strong> {{INPUTS_AND_VALIDATION}}</p>
         <p><strong>Data shape:</strong> {{DATA_SHAPE}}</p>
         <p><strong>Edge cases:</strong> {{EDGE_CASES}}</p>
-        <p><strong>Layout notes:</strong> {{ROUGH_LAYOUT_NOTES}} (optional — bullet list of regions/hierarchy, not a built mockup)</p>
+        <p><strong>Layout notes:</strong> {{ROUGH_LAYOUT_NOTES}} (optional: bullet list of regions/hierarchy, not a built mockup)</p>
     </div>
 </div>
 ```
@@ -205,7 +205,7 @@ Use this shell as the foundation for the document. Insert the generated content 
 ```
 
 ### ADR / Collapsible Details
-Fields must match `ARCHITECT.md`'s ADR Template exactly (Status, Date, Deciders, Context, Decision, Rationale, Alternatives Considered, Consequences) — do not use a shortened field set.
+Fields must match `REFERENCES.md`'s ADR Template exactly (Status, Date, Deciders, Context, Decision, Rationale, Alternatives Considered, Consequences): do not use a shortened field set.
 ```html
 <details>
     <summary>ADR-{{ID}}: {{DECISION_TITLE}}</summary>

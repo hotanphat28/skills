@@ -1,4 +1,4 @@
-# .agents — Personal AI Skill System
+# .agents - Personal AI Skill System
 
 Single-agent, multi-skill architecture. Skills are user-invoked for precise control and focus.
 
@@ -7,13 +7,10 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 ```
 .agents/
 ├── skills/
-│   ├── ADF.md                Shared Atlassian Document Format reference (write-story/bug/epic/initiative/design-doc)
+│   ├── ADF.md                Shared Atlassian workflow, Two-Bucket rule, and ADF reference (write-*)
 │   ├── analyst/              Analysis & Outcome engine (Concept Architecture, Story Mapping, OKRs, DDD, Clean Architecture, HTML docs)
 │   │   ├── SKILL.md
-│   │   ├── AI-ANALYSIS.md
-│   │   ├── ARCHITECT.md
-│   │   ├── DISCOVERY-METHODS.md
-│   │   ├── OUTCOME-RULES.md
+│   │   ├── REFERENCES.md
 │   │   └── DOCUMENT-TEMPLATE.md
 │   ├── designer/              UI/UX, brand, design systems (Strict Dark Mode & A11y)
 │   │   ├── SKILL.md
@@ -55,6 +52,16 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   ├── QUYNH_HUONG_NUMEROLOGY.XLSX
 │   │   ├── QUYNH_HUONG_NUMEROLOGY_1.JPG
 │   │   └── QUYNH_HUONG_NUMEROLOGY_2.JPG
+│   ├── write-bug/             JIRA Bug tickets (BA)
+│   │   └── SKILL.md
+│   ├── write-design-doc/      Confluence design docs (PO/BA)
+│   │   └── SKILL.md
+│   ├── write-epic/            JIRA Epic tickets (PO)
+│   │   └── SKILL.md
+│   ├── write-initiative/      JIRA Initiative tickets (PO)
+│   │   └── SKILL.md
+│   └── write-story/           JIRA Story tickets (BA)
+│       └── SKILL.md
 ├── design-system/
 │   └── hotanphat28/          Personal brand design system (single source of truth for brand tokens)
 │       └── DESIGN.md
@@ -73,3 +80,8 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 | maker-karaoke-video | karaoke video, sing-along video with timed lyrics highlighting |
 | maker-podcast-video | podcast video, kinetic typography, audio clip reel |
 | numerologist | numerology, life path, birth chart, destiny number, compatibility, Sifu |
+| write-story | JIRA story, user story, acceptance criteria, sub-tasks |
+| write-bug | JIRA bug, defect report, repro steps |
+| write-epic | JIRA epic, capability scope, OKR alignment |
+| write-initiative | JIRA initiative, strategic theme, portfolio epics |
+| write-design-doc | Confluence design doc, customer journey, technical changes |
