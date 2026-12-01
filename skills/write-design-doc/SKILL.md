@@ -9,10 +9,13 @@ version: 2.0.0
 Act as `**[Product Owner]**` or `**[Business Analyst]**` (whichever fits the section): capture the shared design record for a feature or initiative in a single Confluence page. Unlike Jira tickets, this page holds both stakeholder and technical details in the main body.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments & Diagrams**, and **Pre-publish checklist** (skip the Jira-only Two-Bucket restriction on technical content).
+Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments & Diagrams**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to design docs).
 * **Intake specifics**: Confirm target Confluence space key, parent page (if nesting), covered feature/initiative, and linked JIRA tickets for the Technical changes table.
 * **Template rule**: Fill sections that apply; leave optional or not-yet-known sections as headings with `TBD` rather than deleting them.
 * **Publish gate note**: Never overwrite manual edits without calling them out.
+
+## Title Pattern
+`[Feature or Initiative Name] - Design Doc`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
 
 ## Design Doc Template
 ```markdown
@@ -24,12 +27,12 @@ Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow
 |   |   |   |   |
 
 ## Meeting notes
-Collapsible entry per meeting: date, attendees, link to notes/recording.
+One `###` entry per meeting: date, attendees, and link to notes/recording.
 
-YYYY-MM-DD: [Meeting title] - [Attendees]
+### YYYY-MM-DD: [Meeting title] - [Attendees]
 
-## Q&A
-Collapsible entry per Q&A session: date, attendees, link to notes/recording.
+## Questions and Answers
+Table with 3 columns Date, Question, and Answer (date format `YYYY-MM-DD`), or one `###` entry per Q and A session with date, attendees, and link to notes/recording.
 
 ## Context and scope
 Why/what this doc covers and how it fits the initiative, incl. background/constraints/dependencies.
@@ -72,8 +75,5 @@ Diagram content (see `../ADF.md` Diagrams).
 |   |   |   |
 
 ## Known risks and mitigations
-Collapsible entry per risk: summary line + mitigation plan, with supporting diagrams/links as needed.
+One `###` entry (or table row) per risk: summary line and mitigation plan, with supporting diagrams/links as needed.
 ```
-
-## Tools
-Use available Confluence MCP tools (`search`, `get`, `create`, `update` page, `get page diff`, `upload attachment`). Confirm the space key and parent page before creating anything new.

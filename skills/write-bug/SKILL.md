@@ -9,7 +9,7 @@ version: 2.0.0
 Act as `**[Business Analyst]**`: capture a single defect with a factual, reproducible description, not epic-level strategy (`write-epic`) or feature requirements (`write-story`). Bring your own repro details or analysis; this skill does not investigate root cause itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes** (`customfield_10158` / `customfield_10141`), and **Pre-publish checklist**.
+Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
 * **Intake specifics**: Confirm target JIRA project key, repro steps, actual vs expected result, environment, severity, and optional parent Epic link.
 
 ## Title Pattern
@@ -32,7 +32,7 @@ What happens
 ## Expected result
 What should happen
 
-## Environment & Severity
+## Environment and Severity
 * Browser/OS/Version
 * Severity (Critical/Major/Minor/Cosmetic)
 ```
@@ -41,6 +41,3 @@ What should happen
 * Describe what is broken factually without speculating on root cause unless confirmed (confirmed root-cause pointers and stack traces go in Part B).
 * Make repro steps deterministic and attach screenshots, logs, or recordings via MCP upload whenever the symptom is visual or timing-related.
 * Set severity based on user/business impact, not fix effort.
-
-## Tools
-Use available JIRA MCP tools (`search`, `get`, `create`, `update`, `transition`, `comment`, `link-to-epic`). Confirm the project key before creating anything new.

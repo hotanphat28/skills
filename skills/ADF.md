@@ -6,15 +6,15 @@ Single source of truth for `write-story`, `write-bug`, `write-epic`, `write-init
 1. **Mode**: Confirm **Verify** (check existing content against the template), **Create** (draft new), or **Edit** (update existing).
 2. **Intake**: Confirm the target JIRA project key (or Confluence space key and parent page) and gather required context and parent/child links.
 3. **Fetch (Verify/Edit only)**: Pull current content and compare sections against the skill's template; list what is missing, misordered, or non-standard.
-4. **Draft**: Apply the Two-Bucket Rule (for Jira) and CommonMark rules below.
+4. **Draft**: Apply the Two-Bucket Rule (for `write-story`, `write-bug`, `write-epic`) and CommonMark rules below.
 5. **Self-review**: Confirm all required sections are filled, no sentence restates another, and every item in the **Pre-publish checklist** below passes. Fix gaps before presenting.
-6. **Publish gate**: Present the full draft (both Part A and Part B for Jira, or the diff for Verify/Edit) to the user and get explicit approval. Never call a Jira or Confluence write tool before approval, and never overwrite a published item without fresh preview and approval. For **Edit**, if the existing body is non-empty, ask whether to preserve it as a comment before overwriting.
+6. **Publish gate**: Present the full draft (both Part A and Part B when the Two-Bucket Rule applies, or the diff for Verify/Edit) to the user and get explicit approval. Never call a Jira or Confluence write tool before approval, and never overwrite a published item without fresh preview and approval. For **Edit**, if the existing body is non-empty, ask whether to preserve it as a comment before overwriting.
 7. **Execute**: Once approved, call the available Jira or Confluence MCP tools to create/update the item and link parent/child items.
-8. **Technical comment (Jira only, if Part B exists)**: Post the approved Part B as a Jira comment on the ticket.
+8. **Technical comment (when Part B exists)**: Post the approved Part B as a Jira comment on the ticket.
 9. **Confirm**: Report the key/URL and a one-line summary of what changed.
 
-## Two-Bucket Rule (Jira Tickets Only)
-Draft every Jira ticket in two clearly separated parts (`write-design-doc` puts both stakeholder and technical details in the Confluence page body instead):
+## Two-Bucket Rule (write-story, write-bug, write-epic)
+Applies to `write-story`, `write-bug`, and `write-epic` only (does not apply to `write-initiative` or `write-design-doc`):
 * **Part A (Ticket Description)**: Use the target skill's template. Write strictly for business, functional, and generic stakeholders in plain domain language (Ubiquitous Language). Describe user value, functional behavior, observable symptoms/outcomes, and deterministic steps; omit all code identifiers (class/method/file names, endpoints, DB tables, repo names, enum constants), stack traces, and architecture/implementation details.
 * **Part B (Technical Comment, when applicable)**: Place all technical context here instead of in the description (architecture notes, affected services, APIs, schemas, confirmed root-cause pointers, logs/stack traces, code references). Whenever executing or verifying testing requires pre-configuration, include concrete **testing configuration examples** (feature flags, tenant/system settings, sample JSON/XML payloads, or seed-data setup steps).
 
@@ -65,10 +65,10 @@ Swap the emoji/label for intent: `ℹ️ Note`, `⚠️ Warning`, `✅ Success` 
   3. If hand-authored SVG also cannot represent it: stop and ask the user how to proceed.
   After generating and exporting, upload and embed via the MCP attachment tool. Match the product's brand colors and fonts.
 
-## Release Notes (Optional, Jira Story & Bug)
-If asked to fill release note fields, populate:
-* `customfield_10158`: One-line summary of the change from a user perspective in plain language.
-* `customfield_10141` (message): Only when the ticket is a spotlight; paragraphs on why it matters, what changed, and compatibility notes.
+## Release Notes (Optional, Jira Story and Bug)
+If asked to fill release note fields, populate the environment-configured release note custom fields:
+* **Release note summary**: One-line summary of the change from a user perspective in plain language.
+* **Release note message**: Only when the ticket is a spotlight; paragraphs on why it matters, what changed, and compatibility notes.
 Keep both in plain language focused on user outcomes ("what users get"), not implementation ("how the code works").
 
 ## Pre-Publish Checklist (Run During Self-Review)
@@ -77,4 +77,4 @@ Keep both in plain language focused on user outcomes ("what users get"), not imp
 * **Safe characters and lists**: No checkbox syntax (`- [ ]`) anywhere (including acceptance criteria), no em dashes, and `and` is used instead of `+` or `&` in prose.
 * **Attachments uploaded**: Every image/diagram/screenshot is uploaded via the MCP attachment tool and embedded with attachment syntax, never a local file path.
 * **Full browse URLs**: Every link, including referenced Jira ticket keys (`[KEY-123](https://.../browse/KEY-123)`), uses the full browse URL, never a relative path, local path, or unlinked plain key.
-* **Stakeholder readability (Jira descriptions only)**: Zero code identifiers (class/method/file names, endpoints, DB tables, repo names, enum constants) or architecture/implementation details in Part A; all technical context and testing configuration examples are in Part B.
+* **Stakeholder readability (`write-story`, `write-bug`, `write-epic` only)**: Zero code identifiers (class/method/file names, endpoints, DB tables, repo names, enum constants) or architecture/implementation details in Part A; all technical context and testing configuration examples are in Part B.

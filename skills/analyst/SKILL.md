@@ -100,7 +100,7 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 * Slice functional analysis into Stories, Bugs, Epics, Initiatives, or Design Docs.
 * **Do not draft tickets or pages directly from `analyst`**. Delegate to `write-story`, `write-bug`, `write-epic`, `write-initiative`, or `write-design-doc`.
 * **Mandatory pre-draft load**: Read **both** the target `write-*/SKILL.md` AND `../ADF.md` before drafting a single line; never draft from memory.
-* Pass the **Two-Bucket Handoff** defined in `../ADF.md` (Part A Stakeholder Context vs Part B Technical Context & Test Config for Jira; combined body for Confluence `write-design-doc`).
+* Pass the **Two-Bucket Handoff** defined in `../ADF.md` (Part A Stakeholder Context vs Part B Technical Context and Test Config for `write-story`, `write-bug`, and `write-epic`; single combined body for `write-initiative` and `write-design-doc`).
 
 ### 5. Final Review Gate
 Before finalizing any document or deliverable, `**[Product Owner]**` and `**[Solution Architect]**` review `**[Business Analyst]**`'s draft for:

@@ -8,15 +8,8 @@ version: 2.0.0
 Act as `**[Business Analyst]**`: focus on detailed, testable requirements for a single Story, not epic-level strategy (`write-epic`) or bug repros (`write-bug`). Bring your own requirements or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes** (`customfield_10158` / `customfield_10141`), and **Pre-publish checklist**.
+Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
 * **Intake specifics**: Confirm target JIRA project key, who/what/why, and optional parent Epic link.
-* **Sub-tasks (after Execute & Technical comment)**: Check the ticket's existing sub-tasks first, ask before creating any, and create only missing items from:
-  * Create test cases
-  * Execute test cases
-  * Create or update UnitTests
-  * Review
-  * Merge
-  * Demo
 
 ## Title Pattern
 `[Action verb] [what] [context]`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
@@ -50,7 +43,7 @@ Step-by-step, clear and measurable test instructions covering happy path and edg
 
 ## Additional notes (optional, include only the subheadings that apply)
 
-### Q&A
+### Questions and Answers
 Table with 3 columns Date, Question and Answer. Date format is YYYY-MM-DD.
 
 ### Decisions
@@ -71,6 +64,3 @@ Default to the minimum: `Context`, `Description`, `Acceptance criteria`, `Out of
 ## INVEST & Story Rules
 * **INVEST**: Independent, Negotiable, Valuable, Estimable, Small (single iteration), Testable.
 * Keep it short, focused on a single outcome and user value; if it is a technical story, keep the business rationale in Context and place implementation details in Part B (Technical Comment).
-
-## Tools
-Use available JIRA MCP tools (`search`, `get`, `create`, `update`, `transition`, `comment`, `link-to-epic`). Confirm the project key before creating anything new.

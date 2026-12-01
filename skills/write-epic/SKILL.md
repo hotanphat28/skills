@@ -31,6 +31,3 @@ Outcome-based, verifiable criteria for "epic complete" (one-liners).
 ## Out of scope
 Explicitly excluded items (one-liners).
 ```
-
-## Tools
-Use available JIRA MCP tools (`search`, `get`, `create`, `update`, `link-to-epic`, `add-issues-to-sprint`, `versions`). Confirm the project key before creating anything new.
