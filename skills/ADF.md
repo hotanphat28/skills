@@ -25,7 +25,7 @@ The Jira and Confluence MCP tools (`create_issue`/`update_issue`, `create_page`/
 | Want | Write in Markdown | Renders as / Scope |
 |---|---|---|
 | Heading | `## Heading` (levels 1-6) | Heading |
-| Bold | `**text**` | Domain entities, components, and bullet anchors |
+| Bold | `**text**` | Domain entities and components (sparingly; do not force bold lead-in labels on bullets) |
 | Italic | `*text*` or `_text_` | Emphasis |
 | Bold + italic | `***text***` | APIs / domain topics (technical comments and design docs) |
 | Strikethrough | `~~text~~` | Strikethrough |
@@ -42,7 +42,8 @@ The Jira and Confluence MCP tools (`create_issue`/`update_issue`, `create_page`/
 Never use checkbox syntax (`- [ ] item`), as it does not render reliably in ADF; use plain bullets (`*`) for any list, including acceptance criteria.
 
 ## Formatting Choices for Scannability
-* Anchor every bullet item with a bold entity or concept (`* **Entity**: description...`), not whole bolded sentences or unanchored prose bullets.
+* Write in plain English using direct, natural bullets (`* The user selects a savings product and enters the savings flow.`). Do not force `* **Label**: description` prefixes on bullets unless listing distinct named fields, definitions, or key-value attributes.
+* Use active voice always (who does what). Use passive voice only when active voice cannot state the action clearly or naturally.
 * Use `###` subheadings to break up long `##` sections.
 * Use a table instead of prose when comparing 3+ items across the same attributes (environments, options, before/after).
 * Use numbered lists (`1.`) strictly for sequential steps (repro or test steps); use `*` bullets for everything else.
@@ -72,7 +73,8 @@ If asked to fill release note fields, populate the environment-configured releas
 Keep both in plain language focused on user outcomes ("what users get"), not implementation ("how the code works").
 
 ## Pre-Publish Checklist (Run During Self-Review)
-* **Plain CommonMark only**: No wiki markup (`h2.`, `{quote}`) or panel macros (`{panel:...}`, `> [!WARNING]`) leaked into the draft.
+* **Plain English and active voice**: All prose and bullets use plain English in active voice (passive voice only when active voice is not possible), without forced `* **Label**: description` prefixes.
+* **Scannable structure**: `###` breaks up long sections, tables compare 3+ items across shared attribute
 * **Styling roles applied**: Every bullet starts with a bold anchor (`* **Entity**: ...`), `###` breaks up long sections, tables are used for 3+ item comparisons, and numbered lists (`1.`) are used only for ordered steps.
 * **Safe characters and lists**: No checkbox syntax (`- [ ]`) anywhere (including acceptance criteria), no em dashes, and `and` is used instead of `+` or `&` in prose.
 * **Attachments uploaded**: Every image/diagram/screenshot is uploaded via the MCP attachment tool and embedded with attachment syntax, never a local file path.
