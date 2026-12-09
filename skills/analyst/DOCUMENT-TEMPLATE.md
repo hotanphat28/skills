@@ -194,11 +194,17 @@ Use this shell as the foundation for the document. Insert the generated content 
 ```
 
 ### Diagram Container
+During Pass 1 (`analyst`), emit the Diagram Brief placeholder below so `diagram-design` can read the exact inputs in Pass 2 and Pass 3 can replace it with the exported `<svg>`:
 ```html
-<div class="card">
+<div class="card" data-diagram-slug="{{DIAGRAM_SLUG}}">
     <h3 style="margin-top: 0;">Diagram: {{DIAGRAM_TITLE}}</h3>
     <div style="background: #FAFAFA; padding: 24px; border-radius: var(--radius); text-align: center;">
-        <!-- Insert SVG or image here -->
+        <!-- DIAGRAM_PLACEHOLDER: {{DIAGRAM_SLUG}}
+        Type: {{DIAGRAM_TYPE}} (e.g., Sequence | Flowchart)
+        Actors/Nodes: {{ACTORS_OR_NODES}}
+        Flow: {{FLOW_STEPS}}
+        Edge Cases: {{EDGE_CASES}}
+        -->
         {{DIAGRAM_CONTENT}}
     </div>
 </div>

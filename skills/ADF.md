@@ -61,8 +61,8 @@ Swap the emoji/label for intent: `ℹ️ Note`, `⚠️ Warning`, `✅ Success` 
 ## Rich Media, Attachments & Diagrams
 * **Attachments**: Local file paths (e.g., `![alt](/local/path.png)`) do not work in Jira or Confluence. Upload the image/diagram/screenshot via the MCP attachment tool first, then embed it using attachment syntax (e.g., `!filename.png!`).
 * **Diagrams (Confluence & Jira)**: Follow the unified fallback chain in `analyst/REFERENCES.md` (Section 4):
-  1. Default: use `/diagram-design` to generate the diagram and automate exporting it into SVG.
-  2. If `/diagram-design` is unavailable or cannot generate it: fall back to hand-authored SVG embedded in HTML matching the page/brand theme.
+  1. Default: read `~/.agents/skills/diagram-design/SKILL.md` (and `references/export.md`), load the matching brand profile, generate the diagram, and export it to SVG via `scripts/export_svg.py`.
+  2. Only if `diagram-design` has no matching visual type or `export_svg.py` fails: fall back to hand-authored SVG matching the page/brand theme and state the blocker.
   3. If hand-authored SVG also cannot represent it: stop and ask the user how to proceed.
   After generating and exporting, upload and embed via the MCP attachment tool. Match the product's brand colors and fonts.
 

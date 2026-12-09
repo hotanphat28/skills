@@ -44,6 +44,7 @@ Load `REFERENCES.md` when running discovery templates, Architect rubrics, AI Gua
 
 ### 1. Context Gathering
 * **Auto-Fetch**: Ask for URLs to existing Jira tickets or documentation and ingest them before analysis begins.
+* **Brownfield Grounding (Before Grilling)**: On an existing repo or system, run a fast read-only codebase/schema scan *before* asking intake questions so questions cite actual domain terms, flows, and constraints. Reserve deep architecture, Tech Debt A-F, and ADRs for Step 5.
 * **Graceful Degradation**: If source material is missing or incomplete, warn the user that analysis will be theoretical/high-level, then proceed.
 
 ### 2. User & Problem Discovery (HCD) - *Deep (optional in Standard)*
@@ -94,10 +95,15 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 
 ### 3. Architecture Decisions & Diagrams
 * Synthesize ADRs and migration sequences (Strangler Fig, Clean Architecture) using `REFERENCES.md` (Section 2).
-* Generate all diagrams strictly via the Unified Tool Fallback Chain and theming rules in `REFERENCES.md` (Section 4).
+* **3-Pass Diagram Workflow (Do not draw inline SVGs during HTML synthesis)**:
+  1. **Pass 1 (`analyst`)**: Emit a structured **Diagram Brief** placeholder inside each `Diagram Container` in the HTML report (slug, visual type, actors/nodes, flow steps, edge cases) per `DOCUMENT-TEMPLATE.md`.
+  2. **Pass 2 (`diagram-design`)**: Invoke `diagram-design` in the same session to read the HTML report, load the matching brand profile (e.g., `akkuro` or `topicus`), generate each diagram `.html`, and export `.svg` via `export_svg.py`.
+  3. **Pass 3 (Consolidate)**: Replace each Diagram Brief placeholder in the HTML report with the exported `<svg>` markup.
+* Follow the Unified Tool Fallback Chain and theming rules in `REFERENCES.md` (Section 4).
 
 ### 4. Work Item Execution (Jira & Confluence Delegation)
 * Slice functional analysis into Stories, Bugs, Epics, Initiatives, or Design Docs.
+* **Fresh-Session Boundary (Standard / Deep)**: After locking discovery and decisions into a single artifact (HTML analysis or Confluence Design Doc), recommend starting a **fresh chat session** seeded with that locked artifact before running `write-story` / `write-epic` slicing, so accumulated discovery chatter does not degrade ticket precision.
 * **Do not draft tickets or pages directly from `analyst`**. Delegate to `write-story`, `write-bug`, `write-epic`, `write-initiative`, or `write-design-doc`.
 * **Mandatory pre-draft load**: Read **both** the target `write-*/SKILL.md` AND `../ADF.md` before drafting a single line; never draft from memory.
 * Pass the **Two-Bucket Handoff** defined in `../ADF.md` (Part A Stakeholder Context vs Part B Technical Context and Test Config for `write-story`, `write-bug`, and `write-epic`; single combined body for `write-initiative` and `write-design-doc`).
