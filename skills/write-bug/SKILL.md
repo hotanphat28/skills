@@ -9,7 +9,7 @@ version: 2.0.0
 Act as `**[Business Analyst]**`: capture a single defect with a factual, reproducible description, not epic-level strategy (`write-epic`) or feature requirements (`write-story`). Bring your own repro details or analysis; this skill does not investigate root cause itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
+Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
 * **Intake specifics**: Confirm target JIRA project key, repro steps, actual vs expected result, environment, severity, and optional parent Epic link.
 
 ## Title Pattern

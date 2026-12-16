@@ -8,7 +8,7 @@ version: 2.0.0
 Act as `**[Business Analyst]**`: focus on detailed, testable requirements for a single Story, not epic-level strategy (`write-epic`) or bug repros (`write-bug`). Bring your own requirements or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
+Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
 * **Intake specifics**: Confirm target JIRA project key, who/what/why, and optional parent Epic link.
 
 ## Title Pattern

@@ -7,11 +7,11 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 ```
 .agents/
 ├── skills/
-│   ├── ADF.md                Shared Atlassian workflow, Two-Bucket rule, and ADF reference (write-*)
 │   ├── analyst/              Analysis & Outcome engine (Concept Architecture, Story Mapping, OKRs, DDD, Clean Architecture, HTML docs)
 │   │   ├── SKILL.md
 │   │   ├── REFERENCES.md
-│   │   └── DOCUMENT-TEMPLATE.md
+│   │   ├── DOCUMENT-TEMPLATE.md
+│   │   └── ADF.md            Shared Atlassian workflow, Two-Bucket rule, and ADF reference (write-*)
 │   ├── designer/              UI/UX, brand, design systems (Strict Dark Mode & A11y)
 │   │   └── SKILL.md
 │   ├── builder/               Implementation (scope-routed SOLID, DI, Repository, TDD)
@@ -32,6 +32,7 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │       └── generate_karaoke.py
 │   ├── maker-lyric-video/     HyperFrames lyric videos
 │   │   ├── SKILL.md
+│   │   ├── VOCAL-ALIGNMENT.md
 │   │   └── examples/
 │   │       ├── generate_lyric.py
 │   │       ├── generate_thumbnail.py

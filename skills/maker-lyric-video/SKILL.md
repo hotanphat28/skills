@@ -41,7 +41,7 @@ cd lyric
 
 ### 2. Vocal Extraction & Word-Level Alignment
 
-Follow [Vocal Extraction & Word-Level Alignment](../VOCAL-ALIGNMENT.md) steps 1-3 from inside `lyric/`. Output: `aligned.json`.
+Follow [Vocal Extraction & Word-Level Alignment](VOCAL-ALIGNMENT.md) steps 1-3 from inside `lyric/`. Output: `aligned.json`.
 
 ### 3. Align and Generate HTML
 

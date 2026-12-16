@@ -105,8 +105,8 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 * Slice functional analysis into Stories, Bugs, Epics, Initiatives, or Design Docs.
 * **Fresh-Session Boundary (Standard / Deep)**: After locking discovery and decisions into a single artifact (HTML analysis or Confluence Design Doc), recommend starting a **fresh chat session** seeded with that locked artifact before running `write-story` / `write-epic` slicing, so accumulated discovery chatter does not degrade ticket precision.
 * **Do not draft tickets or pages directly from `analyst`**. Delegate to `write-story`, `write-bug`, `write-epic`, `write-initiative`, or `write-design-doc`.
-* **Mandatory pre-draft load**: Read **both** the target `write-*/SKILL.md` AND `../ADF.md` before drafting a single line; never draft from memory.
-* Pass the **Two-Bucket Handoff** defined in `../ADF.md` (Part A Stakeholder Context vs Part B Technical Context and Test Config for `write-story`, `write-bug`, and `write-epic`; single combined body for `write-initiative` and `write-design-doc`).
+* **Mandatory pre-draft load**: Read **both** the target `write-*/SKILL.md` AND `ADF.md` before drafting a single line; never draft from memory.
+* Pass the **Two-Bucket Handoff** defined in `ADF.md` (Part A Stakeholder Context vs Part B Technical Context and Test Config for `write-story`, `write-bug`, and `write-epic`; single combined body for `write-initiative` and `write-design-doc`).
 
 ### 5. Final Review Gate
 Before finalizing any document or deliverable, `**[Product Owner]**` and `**[Solution Architect]**` review `**[Business Analyst]**`'s draft for:
@@ -133,7 +133,7 @@ When explaining a system or logic quickly in chat (outside HTML artifacts or for
 |---|---|---|
 | `REFERENCES.md` | Running Analysis templates, Architect/Tech Debt/ADR rubrics, AI Guardrails, or Diagrams | Use standard HCD, architecture, and diagramming best practices |
 | `DOCUMENT-TEMPLATE.md` | Rendering self-contained Light or 6-tab HTML deliverables | Use clean semantic HTML with inline CSS |
-| `../ADF.md` | Before drafting any Jira ticket or Confluence design doc (paired with target `write-*/SKILL.md`) | Use plain CommonMark Markdown |
+| `ADF.md` | Before drafting any Jira ticket or Confluence design doc (paired with target `write-*/SKILL.md`) | Use plain CommonMark Markdown |
 
 ## Handoff Rules
 * **Prototype Handoff Brief** (after Alignment Gate passes) -> hand off to **builder** to build the interactive throwaway prototype (HTML/CSS/JS). Route to **designer** only to evolve that prototype into a production-ready, on-brand design.

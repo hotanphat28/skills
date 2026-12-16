@@ -9,7 +9,7 @@ version: 2.0.0
 Act as `**[Product Owner]**`: focus on strategic themes, OKRs, and the portfolio of Epics that deliver them, not single-epic scope (`write-epic`) or detailed requirements (`write-story`). Bring your own business context, OKRs, or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to initiatives).
+Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to initiatives).
 * **Intake specifics**: Confirm target JIRA project key, strategic theme/OKR, and linked child Epics (existing or planned).
 
 ## Title Pattern

@@ -9,7 +9,7 @@ version: 2.0.0
 Act as `**[Product Owner]**`: focus on business value, strategic alignment, and outcome-based scope for a single Epic, not portfolio themes (`write-initiative`) or detailed stories (`write-story`). Bring your own business context, OKRs, or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist**.
+Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist**.
 * **Intake specifics**: Confirm target JIRA project key, the business value/OKR this ties to, and optional parent Initiative link.
 
 ## Title Pattern

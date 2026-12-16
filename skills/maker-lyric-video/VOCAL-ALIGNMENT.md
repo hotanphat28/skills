@@ -23,4 +23,4 @@ uvx --with stable-ts stable-ts separated/htdemucs/*/vocals.wav -o aligned.json -
 Adjust the wildcard to match the actual demucs output folder name. Output: `aligned.json`.
 
 ## Fallback: no reliable lyric.md
-If `lyric.md` is missing or too inaccurate to force-align against, transcribe the isolated vocals directly instead of force-aligning: run `maker-lyric-video/examples/transcribe.py <vocals.wav>` (faster-whisper, word-level timestamps) to produce `transcript.json`, then build `aligned.json` from that transcript instead of step 3.
+If `lyric.md` is missing or too inaccurate to force-align against, transcribe the isolated vocals directly instead of force-aligning: run `examples/transcribe.py <vocals.wav>` (faster-whisper, word-level timestamps) to produce `transcript.json`, then build `aligned.json` from that transcript instead of step 3.

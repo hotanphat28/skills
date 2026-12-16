@@ -25,7 +25,7 @@ project-folder/
    mkdir -p karaoke
    cd karaoke
    ```
-3. **Vocal Extraction & Word-Level Alignment**: follow [Vocal Extraction & Word-Level Alignment](../VOCAL-ALIGNMENT.md) steps 1-3 from inside `karaoke/`.
+3. **Vocal Extraction & Word-Level Alignment**: follow [Vocal Extraction & Word-Level Alignment](../maker-lyric-video/VOCAL-ALIGNMENT.md) steps 1-3 from inside `karaoke/`.
 4. **Copy Generator Script**: Copy the Python generator script from the skill's `scripts` directory to the `karaoke/` directory:
    ```bash
    cp ~/.agents/skills/maker-karaoke-video/scripts/generate_karaoke.py .

@@ -9,7 +9,7 @@ version: 2.0.0
 Act as `**[Product Owner]**` or `**[Business Analyst]**` (whichever fits the section): capture the shared design record for a feature or initiative in a single Confluence page. Unlike Jira tickets, this page holds both stakeholder and technical details in the main body.
 
 ## Shared Contract
-Read `../ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments & Diagrams**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to design docs).
+Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments & Diagrams**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to design docs).
 * **Intake specifics**: Confirm target Confluence space key, parent page (if nesting), covered feature/initiative, and linked JIRA tickets for the Technical changes table.
 * **Template rule**: Fill sections that apply; leave optional or not-yet-known sections as headings with `TBD` rather than deleting them.
 * **Publish gate note**: Never overwrite manual edits without calling them out.
@@ -54,22 +54,22 @@ Step-by-step happy flow, with screenshots/mockups/diagrams and expected behavior
 Step-by-step edge cases, with screenshots/mockups/diagrams, expected behavior, and known workarounds.
 
 ## Workflow (optional, include only if requested)
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Flowchart
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Data flow diagram (optional, include only if requested)
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Sequence diagram
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Component diagram (optional, include only if requested)
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Domain model diagram (optional, include only if requested)
-Diagram content (see `../ADF.md` Diagrams).
+Diagram content (see `../analyst/ADF.md` Diagrams).
 
 ## Technical changes
 | Components | Changes | JIRA Tickets |
