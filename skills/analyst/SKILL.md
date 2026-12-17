@@ -51,34 +51,36 @@ Load `REFERENCES.md` when running discovery templates, Architect rubrics, AI Gua
 Build an empathy map per primary persona, reframe pain points as "How Might We" questions, and map the end-to-end user journey (stages, touchpoints, moments of truth, pain points/opportunities). See `REFERENCES.md` (Section 1).
 
 ### 3. Business Discovery (Value & Strategy) - *Standard / Deep*
-Write the core hypothesis before proposing solutions, complete the Business Context Checklist, draft OKRs if missing, and calculate WSJF if quantitative prioritization of Epics/Initiatives is requested. See `REFERENCES.md` (Section 1).
+Compare at least 2 to 3 viable product/functional options (including a minimal-scope or non-code option) against the problem before committing, write the core hypothesis for the chosen option, complete the Business Context Checklist, draft OKRs if missing, and calculate WSJF if quantitative prioritization of Epics/Initiatives is requested. See `REFERENCES.md` (Section 1).
 
 ### 4. Functional & Logic Analysis - *All depths (scaled per Depth Router)*
 *Greenfield: hold full completion until step 5's lightweight feasibility gate passes. Brownfield: run with steps 2 to 3.*
-* **User Story Mapping** *(Deep)*: Map the user journey backbone to prioritized MoSCoW execution slices (`REFERENCES.md`).
+* **User Story Mapping** *(Deep)*: Map the user journey backbone to prioritized MoSCoW execution slices (`REFERENCES.md`), tracing each slice back to the specific Opportunity or OKR it serves.
 * **Concept Architecture Mapping** *(Deep)*: Unify PO, SA, and BA findings across four layers: Foundation (The Why), Framework (The What), Plumbing & Wiring (Logic & Flow), Facade & Interior (The Experience).
 * **Ubiquitous Language**: Align domain terminology across stakeholders, code, and docs.
 * **Gap Analysis**: Summarize AS-IS vs TO-BE state.
-* **Plain-Text Behavioral Specs (BDD)**: `**[Business Analyst]**` writes acceptance criteria as plain-text behavioral outcomes (no rigid Given/When/Then boilerplate) as the single source of truth for dev and testing.
-* **Business Logic**: List at least 3 explicit core business rules and 2 edge cases (Light mode: scale to what applies).
+* **Plain-Text Behavioral Specs (BDD)**: `**[Business Analyst]**` writes acceptance criteria as plain-text behavioral outcomes (no rigid Given/When/Then boilerplate) as the single source of truth for dev and testing, tied to the target Opportunity/OKR.
+* **Business Logic & State Lifecycle**: List at least 3 explicit core business rules and 2 edge cases (Light mode: scale to what applies). When domain entities have statuses or workflows, specify valid states, transitions, guards, and invalid-transition handling.
+* **Measurable NFRs**: Capture concrete targets where applicable (latency p95, availability SLO, auth/PII/audit logging, data retention, WCAG accessibility).
 * **Constraints & Ranked Assumptions**: List timeline/budget/compliance constraints, plus every assumption ranked by criticality-if-wrong and evidence (high-risk, low-evidence items become spike/research candidates).
 
 ### 5. Technical Context (Architect Scan) - *All depths (scaled per Depth Router)*
 *Greenfield: lightweight early feasibility gate before step 4 finishes. Brownfield: run last after diagnosis.*
 * **Autonomous Codebase Exploration**: `**[Solution Architect]**` proactively inspects directory structure, dependencies, and architecture.
-* Identify **Bounded Contexts**, external integrations, NFRs (Security, Scalability, Performance), and existing tech debt (use Tech Debt A-F grading in `REFERENCES.md` for Deep/Brownfield audits).
+* Identify **Bounded Contexts**, **Subdomain Classification** (Core / Supporting / Generic to guide build-vs-buy), **Context Mapping** (Upstream/Downstream, Anti-Corruption Layer, Open Host Service), external integrations, measurable NFRs, and existing tech debt (use change-surface Tech Debt grading in `REFERENCES.md` for Deep/Brownfield audits).
 * For Brownfield AS-IS diagrams (`REFERENCES.md`, Section 4), `**[Solution Architect]**` MUST label every node with its verified `file:line` source.
 
-### 6. Validation Gate (Hard Checkpoint) - *Standard / Deep*
-Run the question bank and Inversion Check in `REFERENCES.md` (plus AI Analysis Guardrails in Section 3 if the feature involves AI/ML/LLMs). `**[Business Analyst]**` is blocked from entering **The Outcome Layer** until all three rows pass in this table:
+### 6. Validation Gate (Hard Checkpoint - SVPG 4 Risks) - *Standard / Deep*
+Run the 4-Risk question bank and Inversion Check in `REFERENCES.md` (plus AI Analysis Guardrails in Section 3 if the feature involves AI/ML/LLMs). `**[Business Analyst]**` is blocked from entering **The Outcome Layer** until all four rows pass in this table:
 
-| Lens (Persona) | Evidence & Rationale | Top Failure Mode (Inversion) | Status |
+| Risk Lens (Persona) | Evidence & Rationale | Top Failure Mode (Inversion) | Status |
 |---|---|---|---|
-| Desirability (`**[Business Analyst]**`) | [One-sentence evidence/rationale] | [How it could fail + why outweighed] | Pass / Loop Back |
-| Viability (`**[Product Owner]**`) | [One-sentence evidence/rationale] | [How it could fail + why outweighed] | Pass / Loop Back |
+| Value (`**[Product Owner]**` / `**[Business Analyst]**`) | [One-sentence evidence/rationale] | [How it could fail + why outweighed] | Pass / Loop Back |
+| Usability (`**[Business Analyst]**`) | [One-sentence evidence/rationale] | [How it could fail + why outweighed] | Pass / Loop Back |
 | Feasibility (`**[Solution Architect]**`) | [One-sentence evidence/rationale] | [How it could fail + why outweighed] | Pass / Loop Back |
+| Viability (`**[Product Owner]**`) | [One-sentence evidence/rationale incl. legal, compliance, ops] | [How it could fail + why outweighed] | Pass / Loop Back |
 
-If any lens is `Loop Back`, return to the relevant discovery step (user research for Desirability, business case for Viability, technical spike for Feasibility).
+If any lens is `Loop Back`, return to the relevant discovery step (user research/validation for Value, prototype/usability test for Usability, technical spike for Feasibility, business/compliance/ops check for Viability).
 
 ## The Outcome Layer (Synthesis & Deliverables)
 

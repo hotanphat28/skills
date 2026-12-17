@@ -30,9 +30,17 @@ Map the end-to-end experience (not just the system flow):
 3. **Moments of truth**: Identify where the experience breaks or delights.
 4. **Pain points and opportunities**: Mark directly on the journey.
 
-### Problem Framing (Hypothesis Template)
-Write the core hypothesis before proposing solutions:
-> "We believe that **[target persona]** has a problem with **[pain point]** when trying to **[job-to-be-done]**. If we build **[proposed solution]**, we expect **[measurable outcome]** which we will validate by **[metric/signal]**."
+### Problem Framing (Solution Options & Hypothesis)
+Before committing to one solution, compare at least 2 to 3 product/functional options (including a minimal-scope or non-code option):
+
+| Option | Expected Impact | Effort & Risk | Why Chosen / Rejected |
+|---|---|---|---|
+| Option A (Minimal / Non-code) | ... | ... | ... |
+| Option B (Recommended) | ... | ... | ... |
+| Option C (Full / Alternative) | ... | ... | ... |
+
+Then write the core hypothesis for the chosen option:
+> "We believe that **[target persona]** has a problem with **[pain point]** when trying to **[job-to-be-done]**. If we build **[chosen option]**, we expect **[measurable outcome]** which we will validate by **[metric/signal]**."
 
 ### Business Context Checklist
 * **Lifecycle**: Greenfield (new) or Brownfield (enhancement)?
@@ -74,42 +82,54 @@ Translate the User Journey into actionable execution slices:
    * **Could Have** (Slice 3): Nice to have if time permits.
    * **Won't Have** (Excluded): Explicitly out of scope for now.
 
-### Validation Gate Question Bank
-* **Desirability (`**[Business Analyst]**` leads)**:
-  * "Do real users actually want this?" Point to evidence (quotes, data, empathy maps); if none exists, flag as assumption-based and recommend validation (prototype test, survey, concierge MVP).
-  * "Does the user journey improve meaningfully, and where?"
+### Validation Gate Question Bank (SVPG 4 Risks)
+* **Value (`**[Product Owner]**` / `**[Business Analyst]**`)**:
+  * "Will real users want or adopt this?" Point to evidence (quotes, data, empathy maps); if none exists, flag as assumption-based and recommend validation (prototype test, survey, concierge MVP).
   * "Are we solving the most painful problem, or just the most obvious one?"
-* **Viability (`**[Product Owner]**` leads)**:
-  * "Why do this at all? What happens if we don't?"
-  * "Is there a cheaper or simpler alternative that delivers 80% of the value?"
-  * "Does the ROI justify the investment in the next 6 to 12 months?"
-* **Feasibility (`**[Solution Architect]**` leads)**:
-  * "Can we build this with our current stack and team capacity?"
+* **Usability (`**[Business Analyst]**`)**:
+  * "Can users figure out how to complete the core task without training or workarounds?"
+  * "Does the user journey improve meaningfully, and where are the highest-friction interactions or accessibility gaps?"
+* **Feasibility (`**[Solution Architect]**`)**:
+  * "Can we build, operate, and maintain this with our current stack and team capacity?"
   * "Do we really need a new service, or can existing infrastructure handle it?"
   * "What is the simplest architecture that solves the validated problem?"
+* **Viability (`**[Product Owner]**`)**:
+  * "Why do this at all? What happens if we don't?"
+  * "Is there a cheaper or simpler alternative that delivers 80% of the value?"
+  * "Does this work for the business (ROI, legal, regulatory/compliance, security/PII, support, and GTM readiness)?"
 * **Inversion Check (all personas)**:
-  * *"What would guarantee this fails catastrophically?"* Each persona lists the top failure mode for their lens (e.g., zero adoption, flawed ROI assumption, infra bottleneck). Feed these directly into the Risks / Impact section.
+  * *"What would guarantee this fails catastrophically?"* Each persona lists the top failure mode for their lens (e.g., zero adoption, confusing UX, infra bottleneck, compliance blocker). Feed these directly into the Risks / Impact section.
 
 ## 2. Architect Mode
 
 ### Reverse Engineering Process
 1. **Reconnaissance**: Project type, language, framework, config, directory structure.
-2. **Structural Analysis**: Domain aggregates, entities, value objects, component inventory, dependency graph, layer architecture, entry points.
+2. **Structural Analysis**: Bounded contexts, subdomain classification (Core/Supporting/Generic), context map (Upstream/Downstream, ACL, OHS), domain aggregates, entities, value objects, component inventory, dependency graph, layer architecture, entry points.
 3. **Behavioral Analysis**: Data flow, integration points, error handling, state management.
-4. **Quality Assessment**: Test coverage, code smells, security, performance.
-5. **Tech Debt Scoring**: Grade each dimension A through F below.
+4. **Quality Assessment**: Change-surface risk, hotspot churn x complexity, meaningful test confidence, security, performance.
+5. **Tech Debt Scoring**: Grade each dimension A through F below, focused on impact to the target change surface.
 
-### Tech Debt Grading (A-F)
-| Dimension | A (Clean) | C (Strained) | F (Rewrite) |
+### Tech Debt Grading (A-F, Change-Surface Focused)
+Anchor scores on **hotspot churn x complexity**, **lead time**, and **change failure risk** on the code touched by this initiative (not raw coverage percentages alone):
+
+| Grade | Meaning |
+|---|---|
+| **A** | Clean, well-bounded, fast and safe to change |
+| **B** | Minor friction; localized cleanup only |
+| **C** | Strained boundaries or hotspots slowing delivery; targeted refactor needed |
+| **D** | High change-failure risk or tight coupling; strangler/isolation required before major work |
+| **F** | Unmaintainable or critical security/operational hazard; rewrite or replace |
+
+| Dimension | A (Clean) | C (Strained) | F (Rewrite / Replace) |
 |---|---|---|---|
-| Architecture | Clear layers, SRP, domain concepts separated | Muddled boundaries, domain logic leaking | Big ball of mud |
-| Code Quality | Consistent, idiomatic | Mixed styles, duplication | Incomprehensible |
-| Security | OWASP compliant | Missing auth on some endpoints | Exposed credentials |
-| Performance | Optimized, monitored | Some bottlenecks | Unusable at scale |
-| Tests | >80% coverage | 40 to 60%, gaps | No tests |
-| Docs | Up to date | Outdated, gaps | None |
-| Dependencies | Current, minimal | Major versions behind | Abandoned deps |
-| DevOps | Full CI/CD, IaC | Basic CI only | No automation |
+| Architecture | Clear bounded contexts, SRP, inward dependencies | Muddled boundaries, domain logic leaking | Big ball of mud, tangled coupling |
+| Code & Hotspots | Low churn-complexity hotspots, consistent idioms | Repeated edits in complex modules, duplication | Fragile hotspots where every change breaks unrelated flows |
+| Security | OWASP compliant, least privilege, PII protected | Missing authz/validation on some endpoints | Exposed credentials or systemic auth/data flaws |
+| Performance | Meets SLOs, monitored, predictable latency | Bottlenecks under peak load, sparse telemetry | Unusable at target scale |
+| Verification | Fast, reliable tests catching regressions on critical paths | Flaky or shallow tests; manual QA needed to ship safely | No automated safety net |
+| Docs & Contracts | Current API/schema contracts and ADRs | Outdated docs, tribal knowledge | No contracts or docs |
+| Dependencies | Supported, minimal, patched | Major versions behind, upgrade friction | Abandoned or vulnerable deps |
+| DevOps & Delivery | Automated CI/CD, IaC, fast safe rollback | Basic CI, manual deploy/rollback steps | No automation, high deployment risk |
 
 **Overall grade:** Weighted average. Architecture and Security are weighted 2x.
 
@@ -153,20 +173,19 @@ Positive: [...] | Negative: [...] | Risks: [...]
 
 Apply these checks during the Validation Gate whenever a feature involves AI, LLMs, or Machine Learning:
 * **Viability (`**[Product Owner]**`)**:
-  * **The "Dumb" Alternative**: Could a deterministic heuristic (regex, rules, traditional search) deliver 80% of the value without LLM cost and latency?
-  * **Unit Economics**: Does business value per transaction exceed estimated token/API cost?
-  * **Latency vs. Accuracy**: Define the SLA (e.g., 5 to 10s high-accuracy vs sub-second smaller model).
-* **Desirability (`**[Business Analyst]**`)**:
-  * **Trust & Transparency**: How does the UI signal uncertainty (AI labels, citations, confidence)?
-  * **Fallback Path**: What happens when the AI hallucinates, times out, or hits a safety block? Never dead-end the user.
-  * **Human-in-the-Loop**: For high-stakes actions, can the user review, edit, or override output before execution?
-* **Feasibility (`**[Solution Architect]**`)**:
-  * **Model Selection**: Open-source vs commercial API based on capability and privacy constraints.
-  * **Data Privacy & Compliance**: Are PII or sensitive data sent externally? Does the provider guarantee zero retention/training?
-  * **Context Limits**: Does data fit the context window, or is RAG required?
-  * **Non-Determinism**: How are variance and schema adherence handled (e.g., `temperature=0`, structured JSON schemas)?
-* **Mandatory AI ADR**: Any AI feature MUST produce an ADR selecting the model, justifying unit cost, defining the privacy boundary, and specifying the evaluation strategy.
+  * **Offline Eval Harness**: Define a golden dataset and concrete pass thresholds (accuracy, faithfulness, refusal rate) before launch.
+  * **LLM Security (OWASP LLM Top 10)**: Assess prompt injection, indirect injection via retrieved docs, PII/data exfiltration, and least-privilege tool permissions.
+  * **Production Drift & Regression Monitoring**: Track quality, latency, token cost, and fallback rates across model/prompt updates.
+* **Mandatory AI ADR**: Any AI feature MUST produce an ADR selecting the model, justifying unit cost, defining the privacy/security boundary, and specifying the offline/online evaluation strategy.
 
+## 4. Diagrams (Single Source of Truth)
+
+### Fit-for-Purpose Diagram Selection
+When a step or Gap Analysis (including AS-IS vs TO-BE architecture comparisons for Greenfield or Brownfield) calls for diagrams, select the **1 to 2 diagrams** that best explain the change rather than forcing redundant views:
+* **Logic & Lifecycles**: **Flowchart** (decision trees and edge cases) or **State Diagram** (entity statuses, valid transitions, guards).
+* **Cross-Service Runtime Flows**: **Sequence Diagram** (request/event choreography across actors, services, and error paths).
+* **Architecture & Boundaries**: **C4 Context / Container Diagram** or **Component Diagram** (bounded contexts, external integrations, AS-IS vs TO-BE topology).
+* **Specialized (on explicit request)**: **BPMN Diagram** (business process swimlanes), **Data Flow Diagram** (data/PII movement across stores), or **Domain Model** (entities and relationship
 ## 4. Diagrams (Single Source of Truth)
 
 ### Default Diagram Set

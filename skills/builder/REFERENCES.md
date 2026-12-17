@@ -11,7 +11,7 @@ On-demand engineering defaults and production contracts for **AI Engineering**, 
 | Language | Python 3.11+ via `uv` (async-first) |
 | Agent Framework | None (raw SDK first); add LangGraph/CrewAI only when complexity warrants |
 | Vector DB | Chroma (dev) / pgvector (prod) / Pinecone (managed) |
-| Embeddings | Gemini `gemini-embedding-001` |
+| Embeddings | Current provider embedding model (e.g., Gemini or OpenAI embeddings) |
 | Eval | Custom `uv run pytest` suite |
 
 ### Prompt Management
@@ -116,7 +116,7 @@ Logs must be JSON in production (human-readable in dev) and include correlation 
 | Largest Contentful Paint (LCP) | < 2.5s | N/A |
 | Interaction to Next Paint (INP) | < 200ms | N/A |
 | Cumulative Layout Shift (CLS) | < 0.1 | N/A |
-| Time to Interactive (TTI) | < 3.8s | N/A |
+| Total Blocking Time (TBT) | < 200ms | N/A |
 | Page weight / JS bundle | < 1.5MB total / < 300KB gzipped | N/A |
 | API latency (p50 / p95 / p99) | N/A | < 100ms / < 500ms / < 1s |
 

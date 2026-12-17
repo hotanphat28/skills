@@ -21,8 +21,8 @@ Pick the smallest tier that matches the task before writing code:
 | Scope | When to use | Engineering & quality bar |
 |---|---|---|
 | **Script / Fix / Prototype** | Small bug fix, CLI utility, or throwaway HTML prototype | Skip DI/Repository ceremony, `/health`, CORS, and rate limiting. Fix root cause + add targeted unit/regression test (skip tests for throwaway prototypes). |
-| **Feature / Service Change** *(default)* | Normal feature, API endpoint, or module change | Tactical DDD + TDD unit tests, DI & Repository boundaries where domain/persistence exists, boundary input validation, parameterized queries. |
-| **Production Service / System** | New service, production release, or multi-component backend/frontend | Full production gate: SOLID/DI/Repository, security headers/CORS whitelist/rate limiting, `/health` & `/ready`, structured JSON logging, performance budgets, setup/test README. |
+| **Feature / Service Change** *(default)* | Normal feature, API endpoint, or module change | Tactical DDD + TDD unit tests, DI & Repository boundaries where meaningful domain logic or complex persistence exists, boundary input validation, parameterized queries, idempotent mutations, lockfile pinning. |
+| **Production Service / System** | New service, production release, or multi-component backend/frontend | Full production gate: SOLID/DI/Repository, security headers/CORS whitelist/rate limiting, `/health` & `/ready`, structured JSON logging, RFC 9457 errors, outbound timeouts/retries, zero-downtime DB migrations, performance budgets, setup/test README. |
 
 ## Mode Detection
 | Mode | When active |
@@ -49,19 +49,22 @@ Modes stack. Load `REFERENCES.md` on demand when AI Engineering, Observability, 
 
 ## Engineering & Unit Testing Standards
 Apply when Scope is **Feature / Service Change** or **Production Service / System**:
-* **Dependency Injection (DI)**: Inject all dependencies and externalized configurations via constructors (never instantiate dependencies or read global config directly inside business logic).
-* **Repository Pattern**: Abstract all persistence behind Repository interfaces taking and returning domain entities (never run raw DB queries inside services or controllers).
+* **Dependency Injection (DI)**: Inject external dependencies and configurations via constructors/parameters when business logic depends on I/O, clocks, or external services (never read global config directly inside domain logic).
+* **Repository Pattern (When Warranted)**: Abstract persistence behind Repository interfaces when meaningful domain logic, aggregate invariants, or multiple data sources exist; avoid boilerplate Repository wrappers around thin CRUD or idiomatic typed-query modules.
+* **API Resilience & Error Contract**: Return consistent RFC 9457 Problem Details for HTTP errors, support idempotency keys on mutating endpoints where retries can duplicate side effects, and set explicit timeouts + jittered exponential backoff on every outbound call.
+* **Zero-Downtime Database Migrations**: Use expand-and-contract migrations (add nullable/new structures -> backfill & dual-write -> switch reads -> drop old columns/tables) so schema changes stay backward-compatible during rolling deploys and avoid long table locks.
+* **Supply-Chain Hygiene**: Pin dependency lockfiles and vet new packages (maintenance, license, security posture) before adding them.
 * **Unit Testing & Mocking (TDD)**:
   * Mock only at boundaries (external services, databases, file systems, clocks).
   * Do not mock what you own; prefer fakes over mocks for complex dependencies and never mock value objects.
   * Limit mocks to 1 or 2 per test (more signals excessive coupling); assert **what** happened, not **how**.
 
 ## Quality Gate (Scale per Step 0)
-* Language/framework conventions followed; config externalized and CSS uses tokens.
-* Inputs validated at system boundaries; all database queries parameterized.
-* SOLID, DI, and Repository boundaries respected (*Feature / Production scopes*).
+* Language/framework conventions followed; config externalized, lockfiles pinned, and CSS uses tokens.
+* Inputs validated at system boundaries; all database queries parameterized; outbound calls have explicit timeouts.
+* SOLID, DI, and Repository boundaries respected where domain/persistence complexity warrants (*Feature / Production scopes*).
 * Unit tests cover business logic; AI features include evals (*Feature / Production scopes*).
-* Security headers, CORS whitelist, rate limiting, `/health` + `/ready`, structured logs, performance budgets, and setup/run/test README (*Production scope*).
+* Security headers, CORS whitelist, rate limiting, RFC 9457 errors, idempotent mutations, zero-downtime migrations, `/health` + `/ready`, structured logs, performance budgets, and setup/run/test README (*Production scope*).
 
 ## Practical Workflows
 
@@ -100,9 +103,8 @@ Use when `analyst` hands off a Prototype Handoff Brief (screens, states, interac
 5. **Handoff onward**: Route to `designer` for production visual polish, or continue here with full TDD/architecture to promote to production code.
 
 ### Code Review Mindset
-Before finishing, check: Does code match intent? Are null inputs, concurrency, network failures, large payloads, and malicious inputs handled? Is it cleanly testable and understandable in 5 minutes?
-
-## Handoff Rules
+Before finishing, check: Does code match iAccessibility tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
+* **Architecture decisions (ADRs, new services, DB selection), threat modeling / architectural security risk, and HTML analysis reports** -> route to **analyst**
 * **Integration, Contract, E2E/BDD tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
 * **Architecture decisions (ADRs, new services, DB selection) and HTML analysis reports** -> route to **analyst**.
 * **Deep security audits / threat modeling** -> route to **security-audit** (or **analyst** for architectural risk).

@@ -20,33 +20,34 @@ Pick the smallest verification tier that fits the ask:
 | Scope | When to use | Verification focus |
 |---|---|---|
 | **Bug Regression** | Single defect or hotfix | Reproduce defect + add targeted integration/E2E regression test + verify root-cause fix |
-| **Feature Verification** *(default)* | New feature, API, or user flow | Pull plain-text BDD specs from `analyst` -> Integration + Contract + critical-path E2E + edge/sad paths |
-| **Release Gate** | Pre-release audit or CI pipeline hardening | Full Test Plan, risk-based coverage audit, flaky-test sweep, SAST/DAST/SCA gates, headless CI verification |
+| **Feature Verification** *(default)* | New feature, API, or user flow | Pull plain-text BDD specs from `analyst` -> Integration + Contract + critical-path E2E + Accessibility scan (if UI) + edge/sad paths |
+| **Release Gate** | Pre-release audit or CI pipeline hardening | Full Test Plan, risk-based coverage audit, WCAG 2.2 AA accessibility check, flaky-test sweep, SAST/DAST/SCA gates, headless CI verification |
 
 ## Mode Detection
 | Mode | When active |
 |---|---|
 | Test Strategy | Deciding what to test, pyramid balance, risk-based coverage baselines |
 | Integration Testing | API tests, DB tests, Testcontainers, real migrations |
-| Contract Testing | OpenAPI/Avro/Protobuf schema compatibility checks |
+| Contract Testing | Consumer-driven contracts (Pact) and OpenAPI/Avro/Protobuf schema compatibility checks |
 | E2E Testing | Critical user flows, Page Object pattern, browser automation |
+| Accessibility Testing | Automated WCAG 2.2 AA checks (`axe-core`), keyboard navigation, focus management |
 | BDD Automation | Automating plain-text behavioral specs from `analyst` into Integration/E2E |
-| Test Automation | CI test pipelines, coverage reporting, mutation testing |
+| Test Automation | CI test pipelines (PR-gating vs nightly tiers), coverage reporting, mutation testing |
 | Test Debugging | Diagnosing and eliminating flaky tests and test isolation issues |
 | Security Testing | Shift-left SAST, DAST, SCA dependency/secret scanning |
 
 Modes stack.
 
 ## Stack-Aware Testing
-| Stack | Unit *(builder TDD)* | Integration | E2E | Security |
+| Stack | Unit *(builder TDD)* | Integration | E2E & Accessibility | Security |
 |---|---|---|---|---|
-| TypeScript/Node | Jest / Vitest | Supertest + Testcontainers | Playwright / Cypress | ESLint, Snyk, ZAP |
-| Python | `uv run pytest` | `uv run pytest` + httpx + Testcontainers | Playwright | Bandit, Trivy, ZAP |
-| Java/Spring | JUnit 5 + Mockito | Spring Boot Test + Testcontainers | Playwright / Selenium | SonarQube, Snyk, ZAP |
-| C# / .NET | xUnit / NUnit + Moq | WebApplicationFactory + Testcontainers | Playwright | SonarQube, Snyk, ZAP |
-| Go | `go test` | `httptest` + Testcontainers | Playwright | gosec, govulncheck, Trivy |
-| Angular | Jest / Vitest | HttpClientTestingModule | Playwright / Cypress | ESLint, Snyk, ZAP |
-| React | React Testing Library + Jest/Vitest | MSW | Playwright / Cypress | ESLint, Snyk, ZAP |
+| TypeScript/Node | Jest / Vitest | Supertest + Testcontainers | Playwright + `@axe-core/playwright` / Cypress | ESLint, Snyk, ZAP |
+| Python | `uv run pytest` | `uv run pytest` + httpx + Testcontainers | Playwright + `axe-playwright-python` | Bandit, Trivy, ZAP |
+| Java/Spring | JUnit 5 + Mockito | Spring Boot Test + Testcontainers | Playwright + `axe-core` / Selenium | SonarQube, Snyk, ZAP |
+| C# / .NET | xUnit / NUnit + Moq | WebApplicationFactory + Testcontainers | Playwright + `Deque.AxeCore.Playwright` | SonarQube, Snyk, ZAP |
+| Go | `go test` | `httptest` + Testcontainers | Playwright + `axe-core` | gosec, govulncheck, Trivy |
+| Angular | Jest / Vitest | HttpClientTestingModule | Playwright + `@axe-core/playwright` / Cypress | ESLint, Snyk, ZAP |
+| React | React Testing Library + Jest/Vitest | MSW | Playwright + `@axe-core/playwright` / Cypress | ESLint, Snyk, ZAP |
 
 ## Testing Patterns & Strategy
 
@@ -61,16 +62,20 @@ Modes stack.
 * **Database isolation**: Start each test from a known state (truncate or transaction rollback) using real schema migrations.
 * **API checklist**: Verify happy path (status + body), invalid input (`400` descriptive error), missing auth (`401`), forbidden (`403`), not found (`404`), safe server error (`500` without stack traces), pagination (first/last/empty), and concurrency/idempotency on duplicate requests.
 
-### Contract Testing (Avro / Protobuf / API)
-* Add optional field: Allowed.
-* Remove optional field (with default): Allowed.
-* Add required field, remove required field, rename field, or change field type: Breaking (rejected).
+### Contract Testing (REST / OpenAPI / Avro / Protobuf)
+* **Consumer-Driven Contracts**: Use Pact (or equivalent) to verify consumer expectations against provider responses independently of full-environment E2E.
+* **OpenAPI / Schema Compatibility**: Validate request and response payloads against the OpenAPI spec. For event/RPC schemas (Avro/Protobuf): adding an optional field or removing an optional field with a default is allowed; adding/removing a required field, renaming a field, or changing a field type is breaking and rejected.
 
-### E2E & BDD Automation
+### E2E, Accessibility & BDD Automation
 * **Test user outcomes, not implementation**: Assert "user can submit loan application", not "button click triggers POST".
 * **Minimize E2E count**: Cover critical paths only; push edge cases to integration and unit tests.
-* **Stable & isolated**: Use `data-testid` selectors (never fragile CSS classes or XPaths), explicit waits on state/elements (never fixed sleeps), and isolated per-test data with cleanup.
+* **Accessible locators first**: Prefer user-facing locators (`getByRole`, `getByLabel`, `getByText`) so tests also validate semantics; fall back to `data-testid` only when accessible locators are not viable (never fragile CSS classes or XPaths). Use explicit waits on state/elements (never fixed sleeps).
+* **Accessibility Verification (WCAG 2.2 AA)**: Run automated `axe-core` scans on critical UI states and verify keyboard-only navigation (`Tab`, `Shift+Tab`, `Enter`, `Escape`), visible focus, and modal focus traps.
 * **BDD specs**: Write scenarios in domain language (one behavior per scenario) with thin step definitions delegating to page objects or service clients.
+
+### Test Data Hygiene & CI Tiers
+* **No production PII in fixtures**: Generate synthetic test data with per-test factories/builders (avoid brittle shared seed files) and clean up or isolate state per test.
+* **CI Execution Tiers**: Gate PRs on fast suites (unit + integration + contract + critical smoke E2E) and run full E2E, visual regression, and soak suites nightly or pre-release. Capture Playwright traces, screenshots, and logs automatically on CI failure.
 
 ### Risk-Based Coverage Baselines
 Use these baselines as diagnostic targets (branch and mutation coverage matter more than line coverage; intentional gaps are acceptable when documented):
@@ -85,9 +90,10 @@ Use these baselines as diagnostic targets (branch and mutation coverage matter m
 
 ## Quality Gate (Scale per Step 0)
 * Tests follow AAA (Arrange-Act-Assert), verify one behavior each, and use descriptive naming.
-* Isolated, repeatable, and order-independent (explicit waits, isolated state, mocks only at external boundaries).
+* Isolated, repeatable, synthetic-data-only, and order-independent (accessible locators, explicit waits, isolated state, mocks only at external boundaries).
+* Automated WCAG 2.2 AA (`axe-core`) and keyboard navigation verified on critical UI flows.
 * Risk-based coverage gaps reviewed; SAST/SCA scanned with zero exposed secrets.
-* CI-ready (runs headless with zero manual steps).
+* CI-ready (runs headless with zero manual steps, PR-gating vs nightly split, traces/screenshots captured on failure).
 
 ## Practical Workflows
 
@@ -151,7 +157,6 @@ What is tested and what is explicitly excluded.
 
 ## Handoff Rules
 * **Feature implementation, TDD unit tests, AI evals, and load/performance profiling** -> route to **builder**.
-* **Architecture decisions, ADRs, or product/requirements analysis** -> route to **analyst**.
+* **Architecture decisions, ADRs, threat modeling / architectural security risk, or product/requirements analysis** -> route to **analyst**.
 * **Visual design / UI polish** -> route to **designer**.
-* **Deep security audits / threat modeling** -> route to **security-audit**.
-* Runs **alongside builder**: `builder` ships implementation + unit tests + AI evals; `inspector` verifies integration, contracts, E2E/BDD, and automated security gates.
+* Runs **alongside builder**: `builder` ships implementation + unit tests + AI evals; `inspector` verifies integration, contracts, E2E/BDD, accessibility, and automated security gates.

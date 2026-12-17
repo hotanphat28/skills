@@ -12,22 +12,25 @@ All generated documents MUST follow either a **Light** mode (linear, no tabs - o
 ## Tab → Component Mapping (fixed, do not reorder)
 Assign analysis output to tabs using this table, in the listed top-to-bottom order. This is the single source of truth for placement: only fall back to freely choosing a component for content that genuinely fits none of these rows.
 
+* **Above the tabs (always in Standard/Deep)**: Render the **Hero Section** followed by the **Executive Summary / Decision Banner** so stakeholders immediately see the recommendation, decision needed, 4-Risk status, and top risk without clicking through tabs.
+
 | Tab | Content (in order) | Component |
 |---|---|---|
 | Context | Problem/vision, scope | Generic Card |
 | Context | Concept Architecture Mapping (4 layers) | Concept Architecture Card |
 | Context | Personas, empathy map, stakeholders | Generic Card (one per persona/stakeholder group) |
+| Business | Solution options comparison (2 to 3 options) | Reference Table |
 | Business | Hypothesis, OKRs/metrics | Generic Card |
 | Business | Cost-benefit, WSJF (if calculated) | Reference Table |
-| Functional | User journey map, user story map | Diagram Container or Generic Card |
-| Functional | Requirements, BDD acceptance criteria, business rules/edge cases | Generic Card or Reference Table |
+| Functional | User journey map, user story map (with OKR traceability) | Diagram Container or Generic Card |
+| Functional | Requirements, plain-English acceptance criteria, business rules/edge cases, state lifecycle | Generic Card or Reference Table |
 | Functional | Prototype Handoff Brief (per screen) | Prototype Handoff Brief Container |
-| Technical | Bounded contexts, NFRs, ubiquitous language glossary | Generic Card or Reference Table |
-| Technical | Flowchart and Sequence diagrams (required), AS-IS/TO-BE comparison diagram; BPMN, Data Flow, Domain Model, Component diagrams (only if requested) | Diagram Container |
+| Technical | Bounded contexts, subdomain classification, context map, measurable NFRs, ubiquitous language glossary | Generic Card or Reference Table |
+| Technical | Fit-for-purpose diagrams (Flowchart/State, Sequence, C4/Component, AS-IS/TO-BE; specialized diagrams if requested) | Diagram Container |
 | Technical | ADRs | ADR / Collapsible Details (fields per `REFERENCES.md` ADR Template) |
-| Assessment | Gap analysis (AS-IS vs TO-BE summary), tech debt grades | Generic Card or Reference Table |
+| Assessment | Gap analysis (AS-IS vs TO-BE summary), change-surface tech debt grades | Generic Card or Reference Table |
 | Assessment | Constraint mapping, assumption mapping, risks | Reference Table |
-| Assessment | Validation Gate rationale (Desirability/Viability/Feasibility) | Generic Card |
+| Assessment | Validation Gate rationale (SVPG 4 Risks: Value, Usability, Feasibility, Viability) | Generic Card |
 | Action | Roadmap, migration plan, next steps, decisions | Generic Card or Reference Table |
 
 Use this fixed order and tab assignment on every run so the same analysis inputs always produce the same document layout.
@@ -62,8 +65,14 @@ Use this shell as the foundation for the document. Insert the generated content 
         .tab.active { background: var(--bg-dark); color: white; border-color: var(--bg-dark); }
         .panel { display: none; }
         .panel.on { display: block; animation: fadeIn 0.3s; }
+        body.show-all .panel { display: block; margin-bottom: 32px; }
+        .panel-print-title { display: none; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--bg-dark); }
+        body.show-all .panel-print-title { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
+        .exec-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+        .exec-banner-item strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+        .exec-banner-item span { font-size: 14px; color: var(--text); }
         .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
         .ref-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
         .ref-table th, .ref-table td { border: 1px solid var(--border); padding: 12px; text-align: left; }
@@ -71,11 +80,20 @@ Use this shell as the foundation for the document. Insert the generated content 
         .mock-ui { border: 2px dashed var(--border); padding: 24px; background: #FAFAFA; border-radius: var(--radius); margin-top: 16px; }
         details { border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); margin-bottom: 16px; background: var(--surface); }
         summary { font-weight: 600; cursor: pointer; color: var(--bg-dark); }
+        @media print {
+            body { background: white; padding: 0; }
+            .wrap { box-shadow: none; padding: 0; max-width: none; }
+            .tabs { display: none; }
+            .panel { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+            .panel-print-title { display: block !important; }
+        }
     </style>
 </head>
 <body>
     <main class="wrap">
         <!-- HEADER / HERO GOES HERE -->
+
+        <!-- EXECUTIVE SUMMARY / DECISION BANNER GOES HERE -->
         
         <!-- TABS NAV GOES HERE -->
 
@@ -84,10 +102,21 @@ Use this shell as the foundation for the document. Insert the generated content 
 
     <script>
         function go(id) {
+            document.body.classList.remove('show-all');
             document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
             document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
             document.getElementById('p-' + id).classList.add('on');
             document.getElementById('btn-' + id).classList.add('active');
+        }
+        function toggleAll() {
+            const isAll = document.body.classList.toggle('show-all');
+            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById('btn-all');
+            if (isAll) {
+                btn.classList.add('active');
+            } else {
+                go('context');
+            }
         }
     </script>
 </body>
@@ -98,10 +127,32 @@ Use this shell as the foundation for the document. Insert the generated content 
 
 ### Hero Section
 ```html
-<div style="margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
+<div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
     <span style="background: var(--primary); color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase;">{{TOPIC_CHIP}}</span>
     <h1 style="font-size: 36px; margin: 16px 0 8px; letter-spacing: -0.02em;">{{TITLE}}</h1>
     <p style="color: var(--muted); font-size: 18px; max-width: 800px;">{{DESCRIPTION}}</p>
+</div>
+```
+
+### Executive Summary / Decision Banner
+```html
+<div class="exec-banner">
+    <div class="exec-banner-item">
+        <strong>Recommendation (BLUF)</strong>
+        <span>{{RECOMMENDATION_BLUF}}</span>
+    </div>
+    <div class="exec-banner-item">
+        <strong>Decision Needed</strong>
+        <span>{{DECISION_ASK_OWNER_DEADLINE}}</span>
+    </div>
+    <div class="exec-banner-item">
+        <strong>4-Risk Gate Status</strong>
+        <span>{{FOUR_RISK_STATUS}}</span>
+    </div>
+    <div class="exec-banner-item">
+        <strong>Top Risk</strong>
+        <span>{{TOP_RISK}}</span>
+    </div>
 </div>
 ```
 
@@ -114,15 +165,17 @@ Use this shell as the foundation for the document. Insert the generated content 
     <button id="btn-technical" class="tab" onclick="go('technical')">Technical</button>
     <button id="btn-assessment" class="tab" onclick="go('assessment')">Assessment</button>
     <button id="btn-action" class="tab" onclick="go('action')">Action</button>
+    <button id="btn-all" class="tab" style="margin-left: auto;" onclick="toggleAll()">Show All / Print View</button>
 </nav>
 ```
 
 ### Panel Shell
 ```html
 <section id="p-context" class="panel on">
+    <h2 class="panel-print-title">Context</h2>
     <!-- Card components go here -->
 </section>
-<!-- Repeat for other 5 panels, removing 'on' class from the rest and changing the ID -->
+<!-- Repeat for other 5 panels, removing 'on' class from the rest and changing the ID and print title -->
 ```
 
 ### Generic Card
