@@ -47,6 +47,17 @@ If the user lacks a defined OKR for the initiative, `**[Product Owner]**` drafts
 * **Objective**: Qualitative, inspirational statement of intent (e.g., "Provide a frictionless onboarding experience").
 * **Key Results (3 to 5 max)**: Quantitative metrics formatted as "Increase/Decrease [metric] from X to Y." (e.g., "Decrease onboarding drop-off rate from 40% to 15%").
 
+### Value Quantification & Baseline Sourcing
+Ground all `X to Y` targets, Cost of Inaction, and Business Outcomes in real evidence rather than invented percentages (aligned with Scrum.org Evidence-Based Management and Continuous Discovery Habits):
+* **Measure Outcomes, Not Just Outputs**: Distinguish **Outputs** (features shipped) from **Product Outcomes** (observable user behavior/capability change, e.g., EBM Current Value / Time-to-Market) and **Business Impacts** (revenue, churn, ops cost).
+* **Formula (`Baseline x Volume`)**: Express operational value transparently so stakeholders can inspect the math (e.g., `(12 mins manual task) x (300 loans/month) = 60 hours/month saved`).
+* **4 Grounded Baseline Sources**:
+  1. **Time-and-Motion Baseline**: Observe or interview an ops user/consultant for current task duration x monthly volume (Opportunity Sizing: how many users affected and how often).
+  2. **Support & Incident Logs**: Count the last 90 days of bugs, production incidents, or manual reconciliation tickets (EBM Ability-to-Innovate: Defect Trends / Production Incident Count).
+  3. **Cycle-Time Timestamps**: Measure current elapsed duration from system/process logs (EBM Time-to-Market: Customer Cycle Time / Lead Time).
+  4. **Commercial / Deal Blockers**: Tie missing capability to specific unblocked deals, pilot go-lives, or monthly Cost of Delay (revenue or savings delayed per unit of time).
+* **Assumption Rule**: If no baseline data exists yet, explicitly label the metric as **assumption-based** and add a pre-development discovery task to capture the baseline (never fabricate precision).
+
 ### WSJF (Weighted Shortest Job First) - On-Demand
 Use WSJF to quantitatively rank competing Epics or Initiatives:
 * **Cost of Delay (CoD)** = User/Business Value + Time Criticality + Risk Reduction/Opportunity Enablement (Fibonacci scale: 1, 2, 3, 5, 8, 13, 20).
