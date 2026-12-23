@@ -68,9 +68,6 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   └── SKILL.md
 │   └── write-story/           JIRA Story tickets (BA)
 │       └── SKILL.md
-├── design-system/
-│   └── hotanphat28/          Personal brand design system (single source of truth for brand tokens)
-│       └── DESIGN.md
 ```
 
 ## Skill Invocation
