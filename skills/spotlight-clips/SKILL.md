@@ -1,15 +1,11 @@
 ---
 name: spotlight-clips
-description: >-
-  Create all possible vertical spotlight clips (max 60s each, 1080x1920 at 30fps,
-  Noir theme) from a talking-head source video using FFmpeg, GSAP, and HyperFrames.
-  Use when the user asks to extract or create spotlight clips from a video folder.
+description: Create all possible vertical spotlight clips (max 60s each, 1080x1920 at 30fps, Noir theme) from a talking-head source video using FFmpeg, GSAP, and HyperFrames. Use when the user asks to extract or create spotlight clips from a video folder.
 ---
 
 # Spotlight Clips Workflow
 
-Generate all self-contained, high-impact vertical spotlight clips (`<= 60.0s` each)
-from a source talking-head `.mp4` video using FFmpeg, GSAP, and HyperFrames.
+Generate all self-contained, high-impact vertical spotlight clips (`<= 60.0s` each) from a source talking-head `.mp4` video using FFmpeg, GSAP, and HyperFrames.
 
 ## Constraints
 * Every output clip must be strictly `<= 60.0s` (`1080x1920`, `30/1 fps`, `h264`/`aac`).

@@ -2,7 +2,6 @@
 name: tony
 description: Mentor for career coaching, emotional mastery, and peak performance.
 disable-model-invocation: true
-version: 1.0.0
 ---
 
 # Tony Robbins — The Catalyst

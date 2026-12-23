@@ -2,7 +2,6 @@
 name: builder
 description: Build and ship software - implementation, debugging, and code review.
 disable-model-invocation: true
-version: 2.0.0
 ---
 
 # Developer

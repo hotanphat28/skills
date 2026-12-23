@@ -1,7 +1,6 @@
 ---
 name: write-story
 description: Create, verify, or edit JIRA Story tickets as a Business Analyst using INVEST checks and the team's Story template.
-version: 2.0.0
 ---
 # Write Story (BA)
 

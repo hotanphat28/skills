@@ -1,7 +1,6 @@
 ---
 name: write-epic
 description: Create, verify, or edit JIRA Epic tickets as a Product Owner, tying work to a parent Initiative and OKRs with the team's Epic template.
-version: 2.0.0
 ---
 
 # Write Epic (PO)

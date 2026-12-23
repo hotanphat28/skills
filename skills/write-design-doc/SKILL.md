@@ -1,7 +1,6 @@
 ---
 name: write-design-doc
 description: Create, verify, or edit a Confluence design doc (context, journeys, diagrams, technical changes, risks) as a Product Owner or Business Analyst using the team's template.
-version: 2.0.0
 ---
 
 # Write Design Doc (PO/BA)

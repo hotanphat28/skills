@@ -2,7 +2,6 @@
 name: analyst
 description: Product analysis and outcome engine for product management and architecture - discovery, business value, PRDs, ADRs, and Jira/Confluence work items.
 disable-model-invocation: true
-version: 2.0.0
 ---
 
 # Product Analyze: Analysis & Outcome

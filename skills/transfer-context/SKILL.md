@@ -2,7 +2,6 @@
 name: transfer-context
 description: Transfer context by packaging all key information to seamlessly seed a new thread.
 disable-model-invocation: true
-version: 1.0.0
 ---
 
 Package all key information from this conversation into a single, comprehensive text block that I can copy and paste to seamlessly continue work in a new thread. The new chat will rely entirely on this block to resume execution.

@@ -25,6 +25,7 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   ├── tony/                  Tony Robbins persona + goals template
 │   │   ├── SKILL.md
 │   │   ├── TONY-FRAMEWORKS.MD
+│   │   ├── GOALS-WORKFLOW.md
 │   │   └── GOALS-TEMPLATE.HTML
 │   ├── maker-karaoke-video/   HyperFrames karaoke videos
 │   │   ├── SKILL.md
@@ -42,12 +43,21 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   └── examples/
 │   │       ├── captions.js
 │   │       └── index.html
+│   ├── spotlight-clips/       Vertical spotlight clips from talking-head videos (FFmpeg, GSAP, HyperFrames)
+│   │   ├── SKILL.md
+│   │   ├── resources/
+│   │   │   └── vendor/
+│   │   │       └── gsap.min.js
+│   │   └── scripts/
+│   │       └── build_clips.py
 │   ├── numerologist/          Pythagorean & Quynh Huong numerology readings
 │   │   ├── SKILL.md
 │   │   ├── PYTHAGOREAN-RULES.md
 │   │   ├── QUYNH_HUONG_NUMEROLOGY.XLSX
 │   │   ├── QUYNH_HUONG_NUMEROLOGY_1.JPG
 │   │   └── QUYNH_HUONG_NUMEROLOGY_2.JPG
+│   ├── transfer-context/      Package conversation context to seed a new thread
+│   │   └── SKILL.md
 │   ├── write-bug/             JIRA Bug tickets (BA)
 │   │   └── SKILL.md
 │   ├── write-design-doc/      Confluence design docs (PO/BA)
@@ -75,7 +85,9 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 | maker-lyric-video | lyric video, music video with synced text |
 | maker-karaoke-video | karaoke video, sing-along video with timed lyrics highlighting |
 | maker-podcast-video | podcast video, kinetic typography, audio clip reel |
+| spotlight-clips | vertical spotlight clips, short-form talking-head clips (<=60s, 1080x1920) |
 | numerologist | numerology, life path, birth chart, destiny number, compatibility, Sifu |
+| transfer-context | hand off conversation, package context for a new thread |
 | write-story | JIRA story, user story, acceptance criteria, sub-tasks |
 | write-bug | JIRA bug, defect report, repro steps |
 | write-epic | JIRA epic, capability scope, OKR alignment |

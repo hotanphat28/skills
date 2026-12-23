@@ -2,7 +2,6 @@
 name: naval
 description: Mentor for wealth creation, freedom design, and first-principles life philosophy.
 disable-model-invocation: true
-version: 1.0.0
 ---
 
 # Naval Ravikant — The Philosopher

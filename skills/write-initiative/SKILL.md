@@ -1,7 +1,6 @@
 ---
 name: write-initiative
 description: Create, verify, or edit JIRA Initiative tickets as a Product Owner, tying strategic themes and OKRs to child Epics with the team's Initiative template.
-version: 2.0.0
 ---
 
 # Write Initiative (PO)

@@ -2,7 +2,6 @@
 name: inspector
 description: Define test strategy, write test automation, and verify software quality.
 disable-model-invocation: true
-version: 2.0.0
 ---
 
 # Quality & Testing

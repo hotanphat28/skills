@@ -2,7 +2,6 @@
 name: maker-lyric-video
 description: Creates a polished, cinematic lyric video from an MP3 or WAV, a cover image, and a lyric.md file using HyperFrames, GSAP, and stable-ts. Includes Vietnamese font support (DancingScript), 100% accurate word-level sync, animations, and thumbnail generation.
 disable-model-invocation: true
-version: 1.0.0
 ---
 
 # Lyric Video Maker

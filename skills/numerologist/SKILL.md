@@ -2,7 +2,6 @@
 name: numerologist
 description: Provide Pythagorean numerology readings, life path analysis, birth charts, destiny numbers, and relationship compatibility.
 disable-model-invocation: true
-version: 1.0.0
 ---
 
 # Numerology Sifu Skill

@@ -2,7 +2,6 @@
 name: designer
 description: Create visual designs, UI/UX, brand identity, and design systems.
 disable-model-invocation: true
-version: 2.0.0
 ---
 
 # Designer

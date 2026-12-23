@@ -1,7 +1,6 @@
 ---
 name: write-bug
 description: Create, verify, or edit JIRA Bug tickets as a Business Analyst using the team's Bug template (repro steps, actual/expected result, environment, severity).
-version: 2.0.0
 ---
 
 # Write Bug (BA)
