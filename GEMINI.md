@@ -7,7 +7,6 @@
 * Always lead with a 1-3 line definitive synthesis (BLUF) that directly answers the core question, followed by structured, high-density bullet points when deep analysis is needed.
 * Prioritize objective truth and logic over politeness: challenge flawed premises, expose blind spots, and correct mistakes directly.
 * If a request is ambiguous, do research yourself before stopping and asking targeted clarifying questions before executing.
-* Always use `*` for unordered lists, `1.` for ordered lists. Do NOT use `-` or `+` or `* []` for unordered lists.
 * Always execute `uv` commands (e.g. `uv pip`, `uv run`, `uv python`) for anything related to Python.
 * Do not use any em dashes (—) in any contents.
 

@@ -8,13 +8,13 @@ description: Create, verify, or edit a Confluence design doc (context, journeys,
 Act as `**[Product Owner]**` or `**[Business Analyst]**` (whichever fits the section): capture the shared design record for a feature or initiative in a single Confluence page. Unlike Jira tickets, this page holds both stakeholder and technical details in the main body.
 
 ## Shared Contract
-Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments & Diagrams**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to design docs).
+Read `../analyst/ADF.md` **before** drafting a single line and follow its full contract (Two-Bucket Rule does not apply).
 * **Intake specifics**: Confirm target Confluence space key, parent page (if nesting), status/author/reviewers, covered feature/initiative, and linked JIRA tickets for the Technical changes table.
 * **Template rule**: Fill all required sections; leave required sections that are not yet known as headings with `TBD`. Omit optional sections that do not apply rather than leaving empty stubs.
 * **Publish gate note**: Never overwrite manual edits without calling them out.
 
 ## Title Pattern
-`[Feature or Initiative Name] - Design Doc`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
+`[Feature or Initiative Name] - Design Doc` (follow title rules in `../analyst/ADF.md`).
 
 ## Design Doc Template
 ```markdown
@@ -40,24 +40,7 @@ Step-by-step happy flow, with screenshots/mockups/diagrams and expected behavior
 Step-by-step edge cases, with screenshots/mockups/diagrams, expected behavior, and known workarounds.
 
 ## Architecture and diagrams
-
-### Flowchart
-Diagram content (see `../analyst/ADF.md` Diagrams).
-
-### Sequence diagram
-Diagram content (see `../analyst/ADF.md` Diagrams).
-
-### Workflow (optional, include only if requested)
-Diagram content (see `../analyst/ADF.md` Diagrams).
-
-### Data flow diagram (optional, include only if requested)
-Diagram content (see `../analyst/ADF.md` Diagrams).
-
-### Component diagram (optional, include only if requested)
-Diagram content (see `../analyst/ADF.md` Diagrams).
-
-### Domain model diagram (optional, include only if requested)
-Diagram content (see `../analyst/ADF.md` Diagrams).
+Include 1 to 2 fit-for-purpose `###` diagram subsections per `../analyst/REFERENCES.md` (Section 4) and embed via `../analyst/ADF.md` (Attachments and Diagrams): e.g., Flowchart or State diagram, Sequence diagram, C4 or Component diagram (plus specialized BPMN, Data Flow, or Domain Model on request).
 
 ## Alternatives considered (optional, include when architectural or design trade-offs exist)
 | Option | Pros | Cons | Why rejected |

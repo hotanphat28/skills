@@ -8,11 +8,11 @@ description: Create, verify, or edit JIRA Bug tickets as a Business Analyst usin
 Act as `**[Business Analyst]**`: capture a single defect with a factual, reproducible description, not epic-level strategy (`write-epic`) or feature requirements (`write-story`). Bring your own repro details or analysis; this skill does not investigate root cause itself.
 
 ## Shared Contract
-Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, **Release Notes**, and **Pre-publish checklist**.
+Read `../analyst/ADF.md` **before** drafting a single line and follow its full contract (Two-Bucket Rule applies; Release Notes optional).
 * **Intake specifics**: Confirm target JIRA project key, preconditions, repro steps, actual vs expected result, environment/version, reproducibility, severity/impact, and optional parent Epic link.
 
 ## Title Pattern
-`[Component] - [Symptom]`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
+`[Component] - [Symptom]` (follow title rules in `../analyst/ADF.md`).
 
 ## Bug Template
 ```markdown
@@ -46,7 +46,7 @@ What should happen.
 ```
 
 ## Bug Rules
-* Describe what is broken factually without speculating on root cause unless confirmed (confirmed root-cause pointers and stack traces go in Part B).
-* Keep repro steps self-contained and deterministic; capture functional preconditions in Part A and technical setup (feature flags, payloads, seed data) in Part B.
-* Attach screenshots, logs, or recordings via MCP upload whenever the symptom is visual or timing-related.
+* Describe what is broken factually without speculating on unconfirmed root cause.
+* Keep repro steps self-contained and deterministic.
+* Include screenshots, logs, or recordings whenever the symptom is visual or timing-related.
 * Set severity based on user/business impact, not fix effort.

@@ -8,11 +8,11 @@ description: Create, verify, or edit JIRA Initiative tickets as a Product Owner,
 Act as `**[Product Owner]**`: focus on strategic themes, OKRs, and the portfolio of Epics that deliver them, not single-epic scope (`write-epic`) or detailed requirements (`write-story`). Bring your own business context, OKRs, or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist** (the Two-Bucket Rule does not apply to initiatives).
+Read `../analyst/ADF.md` **before** drafting a single line and follow its full contract (Two-Bucket Rule does not apply).
 * **Intake specifics**: Confirm target JIRA project key, strategic theme/OKR, ownership (Sponsor, DRI, impacted teams), and linked child Epics (existing or planned).
 
 ## Title Pattern
-`[Capability noun phrase]`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
+`[Capability noun phrase]` (follow title rules in `../analyst/ADF.md`).
 
 ## Initiative Template
 ```markdown

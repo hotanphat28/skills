@@ -8,11 +8,11 @@ description: Create, verify, or edit JIRA Epic tickets as a Product Owner, tying
 Act as `**[Product Owner]**`: focus on business value, strategic alignment, and outcome-based scope for a single Epic, not portfolio themes (`write-initiative`) or detailed stories (`write-story`). Bring your own business context, OKRs, or analysis; this skill does not run discovery itself.
 
 ## Shared Contract
-Read `../analyst/ADF.md` **before** drafting a single line. Follow its **Shared Workflow**, **Two-Bucket Rule (Part A vs Part B)**, **CommonMark/ADF rules**, **Attachments**, and **Pre-publish checklist**.
+Read `../analyst/ADF.md` **before** drafting a single line and follow its full contract (Two-Bucket Rule applies).
 * **Intake specifics**: Confirm target JIRA project key, the business value/OKR this ties to, and optional parent Initiative link.
 
 ## Title Pattern
-`[Capability noun phrase]`. Max 80 chars, start with a capital letter, no trailing period, omit ticket IDs.
+`[Capability noun phrase]` (follow title rules in `../analyst/ADF.md`).
 
 ## Epic Template
 ```markdown

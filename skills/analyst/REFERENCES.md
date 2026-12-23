@@ -185,22 +185,10 @@ When a step or Gap Analysis (including AS-IS vs TO-BE architecture comparisons f
 * **Logic & Lifecycles**: **Flowchart** (decision trees and edge cases) or **State Diagram** (entity statuses, valid transitions, guards).
 * **Cross-Service Runtime Flows**: **Sequence Diagram** (request/event choreography across actors, services, and error paths).
 * **Architecture & Boundaries**: **C4 Context / Container Diagram** or **Component Diagram** (bounded contexts, external integrations, AS-IS vs TO-BE topology).
-* **Specialized (on explicit request)**: **BPMN Diagram** (business process swimlanes), **Data Flow Diagram** (data/PII movement across stores), or **Domain Model** (entities and relationship
-## 4. Diagrams (Single Source of Truth)
-
-### Default Diagram Set
-When a step or Gap Analysis (including AS-IS vs TO-BE architecture comparisons for Greenfield or Brownfield) calls for diagrams:
-* **Required by default (always include when diagrams apply)**:
-  * **Flowchart** (system flows and edge cases).
-  * **Sequence Diagram** (core business flows and edge cases).
-* **Optional (only on explicit request)**:
-  * **BPMN Diagram** (business process flows and decision points).
-  * **Data Flow Diagram** (data movement across processes, external entities, and data stores).
-  * **Domain Model** (data structures and relationships).
-  * **Component Diagram** (system architecture and dependencies).
+* **Specialized (on explicit request)**: **BPMN Diagram** (business process swimlanes), **Data Flow Diagram** (data/PII movement across stores), or **Domain Model** (entities and relationships).
 
 ### Unified Tool Fallback Chain
-1. **Default**: Read `~/.agents/skills/diagram-design/SKILL.md` (plus the matching `references/type-*.md` and `references/export.md`) before generating any diagram. Load the target brand profile (e.g., `akkuro` or `topicus`), generate the diagram `.html`, and export `.svg` via `scripts/export_svg.py`.
+1. **Default**: Read the `diagram-design` skill's `SKILL.md` (plus the matching `references/type-*.md` and `references/export.md`) before generating any diagram. Load the target brand profile (e.g., `akkuro` or `topicus`), generate the diagram `.html`, and export `.svg` via `scripts/export_svg.py`.
 2. **If `diagram-design` cannot represent the diagram**: Fall back to hand-authored SVG embedded in HTML matching the document/brand theme **only** when `diagram-design` has no matching visual type or `export_svg.py` fails, and state the specific blocker.
 3. **If hand-authored SVG also cannot represent the diagram**: Stop and ask the user how to proceed.
 

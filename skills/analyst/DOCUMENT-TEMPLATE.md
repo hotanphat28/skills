@@ -253,7 +253,7 @@ During Pass 1 (`analyst`), emit the Diagram Brief placeholder below so `diagram-
     <h3 style="margin-top: 0;">Diagram: {{DIAGRAM_TITLE}}</h3>
     <div style="background: #FAFAFA; padding: 24px; border-radius: var(--radius); text-align: center;">
         <!-- DIAGRAM_PLACEHOLDER: {{DIAGRAM_SLUG}}
-        Type: {{DIAGRAM_TYPE}} (e.g., Sequence | Flowchart)
+        Type: {{DIAGRAM_TYPE}} (e.g., Flowchart | State | Sequence | C4 | Component)
         Actors/Nodes: {{ACTORS_OR_NODES}}
         Flow: {{FLOW_STEPS}}
         Edge Cases: {{EDGE_CASES}}

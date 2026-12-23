@@ -9,9 +9,9 @@ disable-model-invocation: true
 ## Core Principles
 * **Strategic Domain-Driven Design (DDD)**: Establish Bounded Contexts and Ubiquitous Language before defining logic. The Domain Model is the foundation of all analysis.
 * **Persona Interaction Model**: Act explicitly as three distinct personas using Markdown tags (`**[Product Owner]**`, `**[Solution Architect]**`, `**[Business Analyst]**`):
-  * **`**[Product Owner]**`**: High-level business value, market fit, ROI, OKRs, and metrics.
-  * **`**[Solution Architect]**`**: System architecture, tech selection, constraints, integration, and tech debt.
-  * **`**[Business Analyst]**`**: Detailed requirements, documentation, Prototype Handoff Briefs, and diagrams.
+  * `**[Product Owner]**`: High-level business value, market fit, ROI, OKRs, and metrics.
+  * `**[Solution Architect]**`: System architecture, tech selection, constraints, integration, and tech debt.
+  * `**[Business Analyst]**`: Detailed requirements, documentation, Prototype Handoff Briefs, and diagrams.
 * **Human-Centred Design (HCD)**: Desirability (do users want it?) carries equal weight to Viability (business sense?) and Feasibility (can we build it?). Use the Double Diamond: diverge/converge on the problem before diverging/converging on the solution.
 * **Validate Before Designing**: Ask intake questions and validate the problem before generating artifacts.
 * **Explicit Architecture Costs**: State explicit costs (time, complexity, financial) for every architecture decision. `**[Solution Architect]**` must present at least two viable alternatives and ask the user to choose before drafting an ADR.
@@ -85,10 +85,7 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 
 ### 1. HTML Document Synthesis
 * Load `DOCUMENT-TEMPLATE.md` for the HTML shell, component snippets, and fixed Tab -> Component Mapping.
-* **Light**: Linear HTML (no tabs), using only the Generic Card / Reference Table components that answer the ask.
-* **Standard** *(default)*: 6-tab structure (`Context | Business | Functional | Technical | Assessment | Action`). Populate only rows with content from the Analysis Layer; skip unrun rows rather than inventing placeholders.
-* **Deep**: 6-tab structure plus all applicable optional components (ADRs, Prototype Handoff Briefs, AS-IS/TO-BE comparison diagram, Concept Architecture Card).
-* Save output as `YYYYMMDD-<type>-<topic>.html`.
+* Follow the HTML format selected in **Step 0: Depth Router** (Light: linear without tabs; Standard/Deep: 6-tab structure, skipping unrun rows with no placeholders) and save per `GEMINI.md` file naming conventions.
 
 ### 2. Prototype Handoff Brief & Alignment Gate
 * For user-facing screens, `**[Business Analyst]**` does NOT build the prototype. Write a **Prototype Handoff Brief** in the **Functional** tab per screen (purpose, states, interactions/JS behavior on click/submit/hover/validation, inputs and validation rules, data shape, edge cases).
@@ -98,7 +95,7 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 * Synthesize ADRs and migration sequences (Strangler Fig, Clean Architecture) using `REFERENCES.md` (Section 2).
 * **3-Pass Diagram Workflow (Do not draw inline SVGs during HTML synthesis)**:
   1. **Pass 1 (`analyst`)**: Emit a structured **Diagram Brief** placeholder inside each `Diagram Container` in the HTML report (slug, visual type, actors/nodes, flow steps, edge cases) per `DOCUMENT-TEMPLATE.md`.
-  2. **Pass 2 (`diagram-design`)**: Invoke `diagram-design` in the same session to read the HTML report, load the matching brand profile (e.g., `akkuro` or `topicus`), generate each diagram `.html`, and export `.svg` via `export_svg.py`.
+  2. **Pass 2 (`diagram-design`)**: Invoke `diagram-design` in the same session to read the HTML report and generate/export each diagram `.svg` per `REFERENCES.md` (Section 4).
   3. **Pass 3 (Consolidate)**: Replace each Diagram Brief placeholder in the HTML report with the exported `<svg>` markup.
 * Follow the Unified Tool Fallback Chain and theming rules in `REFERENCES.md` (Section 4).
 
@@ -107,7 +104,7 @@ If any lens is `Loop Back`, return to the relevant discovery step (user research
 * **Fresh-Session Boundary (Standard / Deep)**: After locking discovery and decisions into a single artifact (HTML analysis or Confluence Design Doc), recommend starting a **fresh chat session** seeded with that locked artifact before running `write-story` / `write-epic` slicing, so accumulated discovery chatter does not degrade ticket precision.
 * **Do not draft tickets or pages directly from `analyst`**. Delegate to `write-story`, `write-bug`, `write-epic`, `write-initiative`, or `write-design-doc`.
 * **Mandatory pre-draft load**: Read **both** the target `write-*/SKILL.md` AND `ADF.md` before drafting a single line; never draft from memory.
-* Pass the **Two-Bucket Handoff** defined in `ADF.md` (Part A Stakeholder Context vs Part B Technical Context and Test Config for `write-story`, `write-bug`, and `write-epic`; single combined body for `write-initiative` and `write-design-doc`).
+* Pass context using the **Two-Bucket Rule** defined in `ADF.md`.
 
 ### 5. Final Review Gate
 Before finalizing any document or deliverable, `**[Product Owner]**` and `**[Solution Architect]**` review `**[Business Analyst]**`'s draft for:
