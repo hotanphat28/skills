@@ -102,8 +102,10 @@ Use when `analyst` hands off a Prototype Handoff Brief (screens, states, interac
 5. **Handoff onward**: Route to `designer` for production visual polish, or continue here with full TDD/architecture to promote to production code.
 
 ### Code Review Mindset
-Before finishing, check: Does code match iAccessibility tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
-* **Architecture decisions (ADRs, new services, DB selection), threat modeling / architectural security risk, and HTML analysis reports** -> route to **analyst**
+Before finishing, self-check the diff: does it match the ticket/ADR, cover happy and failure paths with tests, validate boundary inputs, and leave zero debug artifacts? Hand off non-trivial PRs and release candidates to **reviewer** for independent review.
+
+## Handoff Rules
+* **PR diff review and release readiness sign-off** -> route to **reviewer**.
 * **Integration, Contract, E2E/BDD tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
 * **Architecture decisions (ADRs, new services, DB selection) and HTML analysis reports** -> route to **analyst**.
 * **Deep security audits / threat modeling** -> route to **security-audit** (or **analyst** for architectural risk).

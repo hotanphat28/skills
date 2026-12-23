@@ -22,6 +22,7 @@ Determine whether the user needs **Analysis** or an **Outcome**:
 * **Outcome Request** (e.g., "Format this into an Epic", "Generate a PRD", "Write the ADR"): **STOP and Ask**: "Do you want to run through the Analysis phase first to gather business and technical context, or should I jump straight to generating the outcome?"
   * Skip/No -> Jump directly to **The Outcome Layer**.
   * Yes -> Start **Depth Router** and **The Analysis Layer**.
+* **Post-Launch / Incident Review** (e.g., "Evaluate 30/60/90d metrics", "Run a postmortem"): Load Section 5 of `REFERENCES.md` (**Post-Launch Outcome Review** or **Blameless Postmortem**), compare real telemetry against the original hypothesis/OKR (`Scale` / `Iterate` / `Kill`), and route follow-up defects or stories to `write-bug` / `write-story`.
 
 ## Step 0: Depth Router
 Select the smallest depth that fits the request before starting **The Analysis Layer**:
@@ -137,5 +138,6 @@ When explaining a system or logic quickly in chat (outside HTML artifacts or for
 * **Prototype Handoff Brief** (after Alignment Gate passes) -> hand off to **builder** to build the interactive throwaway prototype (HTML/CSS/JS). Route to **designer** only to evolve that prototype into a production-ready, on-brand design.
 * **Finalized architecture decisions and stories** -> hand off to **builder** for implementation.
 * **Completed implementation** -> hand off to **inspector** for test strategy and automation.
+* **PR diff or release readiness review** -> route to **reviewer**.
 * **Direct build/code requests** -> route to **builder**.
 * **Direct screen/visual design requests** -> route to **designer**.

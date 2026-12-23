@@ -19,6 +19,8 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   └── REFERENCES.md
 │   ├── inspector/             Testing strategy, integration/contract/E2E automation, security testing
 │   │   └── SKILL.md
+│   ├── reviewer/              Adversarial PR diff review and release readiness gate
+│   │   └── SKILL.md
 │   ├── naval/                 Naval Ravikant persona
 │   │   ├── SKILL.md
 │   │   └── NAVAL-FRAMEWORKS.MD
@@ -74,10 +76,11 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 
 | Skill | Suggested Use Cases |
 |---|---|
-| analyst | analysis, concept architecture, story mapping, OKRs, roadmap, PRD, stories, ADR, report, proposal, plan, security review, code-shape sketches |
+| analyst | analysis, concept architecture, story mapping, OKRs, roadmap, PRD, stories, ADR, report, proposal, plan, security review, code-shape sketches, post-launch review, postmortem |
 | designer | wireframe, prototype, UI, brand, design system, theme |
 | builder | build, implement, code, fix, refactor, deploy, TDD, unit test |
 | inspector | test, coverage, BDD, test automation, security testing, vulnerabilities |
+| reviewer | PR review, code diff audit, release readiness, go-live and rollback gate |
 | naval / tony | "Hey [Name]", coaching, goals, habits, wealth |
 | maker-lyric-video | lyric video, music video with synced text |
 | maker-karaoke-video | karaoke video, sing-along video with timed lyrics highlighting |
@@ -90,3 +93,40 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 | write-epic | JIRA epic, capability scope, OKR alignment |
 | write-initiative | JIRA initiative, strategic theme, portfolio epics |
 | write-design-doc | Confluence design doc, customer journey, technical changes |
+
+## Software Delivery Lifecycle
+
+```mermaid
+flowchart TD
+    Start["Idea / Problem / Request"] --> Analyst["analyst: Depth Router -> Analysis -> 4-Risk Validation Gate"]
+
+    subgraph PlanDesign ["Design & Work Tracking"]
+        Analyst -->|"Prototype Handoff Brief + Alignment Gate"| Proto["builder: Throwaway HTML/CSS/JS Prototype"]
+        Proto -->|"Intent Sketch"| Designer["designer: Pencil.dev / 3-Tier Tokens / Design QA Gate"]
+        Analyst -->|"Fresh Session"| Write["write-* + ADF.md (Initiative / Epic / Story / Bug / Design Doc)"]
+    end
+
+    subgraph BuildVerify ["Build & Verify"]
+        Designer -->|"Finalized UI Specs"| Build["builder: Scope Router -> DDD + TDD + Unit Tests + AI Evals"]
+        Analyst -->|"ADRs & Behavioral Specs"| Build
+        Write -->|"Approved Tickets"| Build
+        Build -->|"Code + Unit Tests"| Inspector["inspector: Integration / Contract / E2E / WCAG 2.2 AA / SAST-DAST"]
+        Inspector -->|"Defects / Flaky Root Cause"| Build
+    end
+
+    subgraph ReviewShip ["Independent Review & Go-Live"]
+        Build -->|"PR / Diff"| Reviewer["reviewer: 6-Lens PR Review + Release Readiness Gate"]
+        Inspector -->|"QA Verified"| Reviewer
+        Reviewer -->|"Request Changes (Blocker / Major)"| Build
+        Reviewer -->|"Missing Test Coverage"| Inspector
+        Reviewer -->|"Approve & Ship"| Prod["Production"]
+    end
+
+    subgraph Learn ["Close the Loop"]
+        Prod -->|"30/60/90d Telemetry"| Outcome["analyst: Post-Launch Outcome Review (Scale / Iterate / Kill)"]
+        Prod -->|"Production Incident"| Postmortem["analyst: Blameless Postmortem (RCA -> Action Items)"]
+        Outcome -->|"Iterate / Scale"| Write
+        Outcome -->|"New Discovery"| Analyst
+        Postmortem -->|"Fix / Prevent"| Write
+    end
+```

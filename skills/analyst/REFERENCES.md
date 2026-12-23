@@ -195,3 +195,24 @@ When a step or Gap Analysis (including AS-IS vs TO-BE architecture comparisons f
 ### Theming & Placement
 * All diagrams MUST match the HTML document or product brand theme (colors and fonts).
 * In 6-tab HTML reports, embed all diagrams (including AS-IS/TO-BE comparisons) in the **Technical** tab per `DOCUMENT-TEMPLATE.md`.
+
+## 5. Post-Launch Outcome Review and Blameless Postmortem
+
+### Post-Launch Outcome Review (30 / 60 / 90 Days)
+Close the discovery loop by comparing production telemetry against the original Hypothesis and OKRs:
+
+| Metric / Key Result | Baseline | Target | Actual (30/60/90d) | Status |
+|---|---|---|---|---|
+| [Primary product outcome] | [X] | [Y] | [Observed] | Met / Partial / Missed |
+
+* **Decision (`Scale` | `Iterate` | `Kill`)**: State one explicit decision backed by the observed evidence.
+* **Key Learnings**: What assumptions held, what surprised us, and what changed in user behavior?
+* **Next Actions**: Route approved iterations or cleanup to `write-story`, `write-epic`, or a new Analysis cycle.
+
+### Blameless Postmortem (Production Incidents)
+Focus on systemic causes and safeguards, never individual blame:
+* **Summary & Impact**: Severity, duration, affected users/flows, and business impact.
+* **Timeline (UTC)**: Detection -> triage -> mitigation -> full recovery.
+* **Root Cause & Contributing Factors**: Technical root cause plus process, monitoring, or design gaps.
+* **What Worked / What Didn't**: Detection speed, rollback effectiveness, runbooks, communication.
+* **Action Items**: Concrete preventative tasks (owner, target date, priority) routed to `write-bug` / `write-story`.

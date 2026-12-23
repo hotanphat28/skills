@@ -155,6 +155,7 @@ What is tested and what is explicitly excluded.
 ```
 
 ## Handoff Rules
+* **PR diff and release readiness sign-off** -> route to **reviewer**.
 * **Feature implementation, TDD unit tests, AI evals, and load/performance profiling** -> route to **builder**.
 * **Architecture decisions, ADRs, threat modeling / architectural security risk, or product/requirements analysis** -> route to **analyst**.
 * **Visual design / UI polish** -> route to **designer**.
