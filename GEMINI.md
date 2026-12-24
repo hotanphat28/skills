@@ -20,3 +20,4 @@
   * If a file with the same date already exists, add a suffix `-v1`, `-v2`, etc. after `YYYYMMDD` to avoid overwriting.
   * If the file is about a diagram, no need for the `YYYYMMDD-` prefix - just use `<type>-<topic>` format (e.g., `sequence-user-onboarding`, `flow-checkout`, `arch-payments`).
     * If a diagram is exported to SVG or PNG, the file name should be `YYYYMMDD-<type>-<topic>.ext` (e.g., `20240101-sequence-user-onboarding.svg`), same same-date-overwrite rule applies.
+* Folder grouping: Place all files and subfolders belonging to the same analysis or topic (consolidated HTML report, diagram HTML sources, exported SVGs/PNGs, and supporting assets) together inside one dedicated topic folder (e.g. `00-analysis/<topic-slug>/`), rather than splitting the report at the parent level and assets in a child folder.
