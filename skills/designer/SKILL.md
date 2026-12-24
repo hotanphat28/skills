@@ -75,18 +75,18 @@ Run the **Design QA Gate** below before handoff.
 ### Theme Selection
 | Signal | Theme | Expected Path |
 |---|---|---|
-| Work, Akkuro, Fyndoo, lending | `akkuro` | `~/.claude/design-system/akkuro/DESIGN.md` |
-| Topicus, corporate, parent company | `topicus` | `~/.claude/design-system/topicus/DESIGN.md` |
+| Work, Akkuro, Fyndoo, lending | `akkuro` | `~/.agents/design-system/akkuro/DESIGN.md` |
+| Topicus, corporate, parent company | `topicus` | `~/.agents/design-system/topicus/DESIGN.md` |
 | Personal, htp28, my brand | `hotanphat28` | `design-system/hotanphat28/DESIGN.md` or `~/.agents/design-system/hotanphat28/DESIGN.md` |
 | Ambiguous | Ask user | Confirm before loading |
 
-Confirm the path exists before loading; if missing, glob `**/design-system/<brand>/DESIGN.md` across workspace, `~/.agents/`, and `~/.claude/`. Never fabricate tokens; ask the user if still missing.
+Confirm the path exists before loading; if missing, glob `**/design-system/<brand>/DESIGN.md` across workspace and `~/.agents/`. Never fabricate tokens; ask the user if still missing.
 
 ### Brand & Status Tokens (W3C DTCG 3-Tier Hierarchy)
 * **Token Hierarchy**: Organize tokens into 3 tiers: **Primitive** (raw palette/scale values) -> **Semantic** (role-based aliases for Light and Dark modes, e.g., `--surface-primary`, `--text-default`) -> **Component** (scoped overrides only when needed).
 * **Brand Tokens**: Load the exact token contract from the active `DESIGN.md` (at minimum: primary/dark/pale, dark surface elevation ladder, text primary/muted, border, and display/body/mono fonts).
 * **Universal Status Colors (Contrast-Paired)**: Define Light and Dark surface/text pairs for each semantic status (`success`, `warning`, `error`, `info`, `neutral`) so status text and icons always pass `>= 4.5:1` contrast (e.g., use dark amber text on pale warning surfaces in Light mode rather than raw `#E5A00D` text on white; use desaturated high-luminance tones on dark surfaces in Dark mode).
-* **Akkuro App Layouts**: Pair the `akkuro` theme with the matching layout template in `~/.claude/templates/akkuro-app-layouts/` (e.g., `atlanta-layout.html`).
+* **Akkuro App Layouts**: Pair the `akkuro` theme with the matching layout template in `~/.agents/templates/akkuro-app-layouts/` (e.g., `akkuro-unified-layout.html`).
 
 ## Non-Negotiable Design Standards
 * **Grid & Typography**: Follow an 8pt base grid (`4, 8, 12, 16, 24, 32, 48, 64, 96, 128`); container outer padding > internal gaps. Keep body measure `45` to `75ch` (never > `80ch`) and line height `1.5` to `1.6` body / `1.1` to `1.3` headings. Use container queries for component responsiveness and media queries for page layout.

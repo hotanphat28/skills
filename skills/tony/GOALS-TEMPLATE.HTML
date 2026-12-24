@@ -18,12 +18,11 @@
   ║  Theming:                                                               ║
   ║  • Ships with NEUTRAL defaults (blue tones, Inter font).               ║
   ║  • When user specifies a theme (e.g. "use akkuro theme"), load the     ║
-  ║    matching design-system/<brand>/DESIGN.md (akkuro/topicus under      ║
-  ║    ~/.claude/design-system/, hotanphat28 under ~/.agents/design-system/)║
+  ║    matching ~/.agents/design-system/<brand>/DESIGN.md                  ║
   ║    and apply its --* Template Token Mapping tokens to :root. Don't      ║
   ║    hardcode token values here, DESIGN.md is the single source of truth.║
   ║  • If that path doesn't exist, glob for design-system/<brand>/DESIGN.md║
-  ║    under both roots; if still missing, ask the user, don't guess.      ║
+  ║    across workspace and ~/.agents/; if still missing, ask the user.    ║
   ║                                                                         ║
   ║  Template variables:                                                    ║
   ║    {{PAGE_TITLE}}       – Browser tab title                             ║
