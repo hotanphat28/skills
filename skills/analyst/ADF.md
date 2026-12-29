@@ -7,7 +7,7 @@ Single source of truth for `write-story`, `write-bug`, `write-epic`, `write-init
 2. **Intake**: Confirm the target JIRA project key (or Confluence space key and parent page) and gather required context and parent/child links.
 3. **Fetch (Verify/Edit only)**: Pull current content and compare sections against the skill's template; list what is missing, misordered, or non-standard.
 4. **Draft**: Apply the Two-Bucket Rule (where applicable) and CommonMark/ADF rules below.
-5. **Self-review**: Confirm all required sections are filled, no sentence restates another, and every item in the **Pre-Publish Checklist** passes. Fix gaps before presenting.
+5. **Self-review**: Confirm all required sections are filled, no sentence restates another, and every item in the **Pre-Publish Checklist** passes. Run `uv run ~/.agents/skills/analyst/scripts/lint_adf.py - --mode <description|comment|confluence> [--title "<title>"]` against each draft (Part A, Part B, or Confluence page) and resolve all `ERROR` items before presenting.
 6. **Publish gate**: Present the full draft (both Part A and Part B when the Two-Bucket Rule applies, or the diff for Verify/Edit) and get explicit approval. Never call a Jira or Confluence write tool before approval, and never overwrite a published item without fresh preview and approval. For **Edit**, if the existing body is non-empty, ask whether to preserve it as a comment before overwriting.
 7. **Execute**: Call the available Jira or Confluence MCP tools to create/update the item and link parent/child items.
 8. **Technical comment (when Part B exists)**: Post the approved Part B as a Jira comment on the ticket.
