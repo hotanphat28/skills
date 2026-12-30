@@ -156,6 +156,7 @@ What is tested and what is explicitly excluded.
 
 ## Handoff Rules
 * **PR diff and release readiness sign-off** -> route to **reviewer**.
+* **Formal verification (TLA+ model checking / Lean 4 proofs)** when testing alone cannot exhaustively rule out concurrency interleavings or domain-invariant violations -> route to **prover** (and convert `prover` counterexamples/invariants into integration or property tests here).
 * **Feature implementation, TDD unit tests, AI evals, and load/performance profiling** -> route to **builder**.
 * **Architecture decisions, ADRs, threat modeling / architectural security risk, or product/requirements analysis** -> route to **analyst**.
 * **Visual design / UI polish** -> route to **designer**.

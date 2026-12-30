@@ -59,5 +59,6 @@ For each finding, include:
 ## Handoff Rules
 * **Implementing fixes, refactoring, or unit tests** -> route to **builder**.
 * **Writing integration, contract, E2E, accessibility, or automated security tests** -> route to **inspector**.
+* **Formal verification (TLA+ / Lean 4)** when a PR introduces subtle concurrency, distributed protocol, state-machine, or critical invariant risks -> route to **prover**.
 * **Architecture trade-offs, new ADRs, or post-launch outcome/postmortem analysis** -> route to **analyst**.
 * **Deep security audits or threat modeling** -> route to **security-audit**.

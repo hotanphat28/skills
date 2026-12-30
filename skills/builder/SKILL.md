@@ -106,6 +106,7 @@ Before finishing, self-check the diff: does it match the ticket/ADR, cover happy
 
 ## Handoff Rules
 * **PR diff review and release readiness sign-off** -> route to **reviewer**.
+* **Formal specification, model checking (TLA+), or mathematical/invariant proofs (Lean 4) for high-risk concurrency, distributed protocols, or critical domain math** -> route to **prover**.
 * **Integration, Contract, E2E/BDD tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
 * **Architecture decisions (ADRs, new services, DB selection) and HTML analysis reports** -> route to **analyst**.
 * **Deep security audits / threat modeling** -> route to **security-audit** (or **analyst** for architectural risk).

@@ -19,6 +19,10 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   └── REFERENCES.md
 │   ├── inspector/             Testing strategy, integration/contract/E2E automation, security testing
 │   │   └── SKILL.md
+│   ├── prover/                Formal verification: TLA+/PlusCal model checking & Lean 4 theorem proving
+│   │   ├── SKILL.md
+│   │   ├── TLA-PLUS.md
+│   │   └── LEAN4.md
 │   ├── reviewer/              Adversarial PR diff review and release readiness gate
 │   │   └── SKILL.md
 │   ├── naval/                 Naval Ravikant persona
@@ -80,6 +84,7 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 | designer | wireframe, prototype, UI, brand, design system, theme |
 | builder | build, implement, code, fix, refactor, deploy, TDD, unit test |
 | inspector | test, coverage, BDD, test automation, security testing, vulnerabilities |
+| prover | TLA+, PlusCal, TLC, Apalache, Lean 4, formal specification, model checking, theorem proving, concurrency/state-machine/math invariants |
 | reviewer | PR review, code diff audit, release readiness, go-live and rollback gate |
 | naval / tony | "Hey [Name]", coaching, goals, habits, wealth |
 | maker-lyric-video | lyric video, music video with synced text |
@@ -109,6 +114,10 @@ flowchart TD
     subgraph BuildVerify ["Build & Verify"]
         Designer -->|"Finalized UI Specs"| Build["builder: Scope Router -> DDD + TDD + Unit Tests + AI Evals"]
         Analyst -->|"ADRs & Behavioral Specs"| Build
+        Analyst -->|"High-Risk Protocols / Invariants"| Prover["prover: TLA+ Model Checking & Lean 4 Proofs"]
+        Prover -->|"Counterexamples / Spec Gaps"| Analyst
+        Prover -->|"Verified Invariants / Assertions"| Build
+        Prover -->|"Concurrency / Property Test Specs"| Inspector
         Write -->|"Approved Tickets"| Build
         Build -->|"Code + Unit Tests"| Inspector["inspector: Integration / Contract / E2E / WCAG 2.2 AA / SAST-DAST"]
         Inspector -->|"Defects / Flaky Root Cause"| Build

@@ -60,7 +60,7 @@ Compare at least 2 to 3 viable product/functional options (including a minimal-s
 * **Ubiquitous Language**: Align domain terminology across stakeholders, code, and docs.
 * **Gap Analysis**: Summarize AS-IS vs TO-BE state.
 * **Plain-Text Behavioral Specs (BDD)**: `**[Business Analyst]**` writes acceptance criteria as plain-text behavioral outcomes (no rigid Given/When/Then boilerplate) as the single source of truth for dev and testing, tied to the target Opportunity/OKR.
-* **Business Logic & State Lifecycle**: List at least 3 explicit core business rules and 2 edge cases (Light mode: scale to what applies). When domain entities have statuses or workflows, specify valid states, transitions, guards, and invalid-transition handling.
+* **Business Logic & State Lifecycle**: List at least 3 explicit core business rules and 2 edge cases (Light mode: scale to what applies). When domain entities have statuses or workflows, specify valid states, transitions, guards, and invalid-transition handling. When a workflow involves concurrent actors, distributed sagas, or critical mathematical/conservation invariants, flag it for formal verification in **prover**.
 * **Measurable NFRs**: Capture concrete targets where applicable (latency p95, availability SLO, auth/PII/audit logging, data retention, WCAG accessibility).
 * **Constraints & Ranked Assumptions**: List timeline/budget/compliance constraints, plus every assumption ranked by criticality-if-wrong and evidence (high-risk, low-evidence items become spike/research candidates).
 
@@ -136,6 +136,7 @@ When explaining a system or logic quickly in chat (outside HTML artifacts or for
 
 ## Handoff Rules
 * **Prototype Handoff Brief** (after Alignment Gate passes) -> hand off to **builder** to build the interactive throwaway prototype (HTML/CSS/JS). Route to **designer** only to evolve that prototype into a production-ready, on-brand design.
+* **High-risk state machines, concurrency/distributed protocols, or critical domain math invariants** -> route to **prover** for formal verification (TLA+ / Lean 4) before implementation.
 * **Finalized architecture decisions and stories** -> hand off to **builder** for implementation.
 * **Completed implementation** -> hand off to **inspector** for test strategy and automation.
 * **PR diff or release readiness review** -> route to **reviewer**.
