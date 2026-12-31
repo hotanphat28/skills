@@ -37,7 +37,7 @@ Outcome-based, verifiable criteria written in plain, natural English covering th
 Explicitly excluded items (one-liners).
 
 ## How to test?
-Step-by-step, clear and measurable test instructions covering happy path and edge cases, verifying the acceptance criteria. Include functional preconditions (user role, starting state) before steps when needed.
+Concise, step-by-step acceptance smoke path in domain language verifying the primary happy path and critical error state. Include functional preconditions (user role, starting state) before steps when needed.
 
 ## Additional notes (optional, include only the subheadings that apply)
 
@@ -66,4 +66,19 @@ Default to the minimum: `Context`, `Acceptance criteria`, `Out of scope`, and `H
 ## INVEST and Story Rules
 * **INVEST**: Independent, Negotiable, Valuable, Estimable, Small (single iteration), Testable.
 * Write Acceptance Criteria in plain, natural English (do not use `Given / When / Then` Gherkin syntax), while ensuring each criterion is unambiguous, testable, and covers relevant error/edge states and boundaries.
+* Keep `## How to test?` as a concise domain-language acceptance smoke path; full shift-left test scenarios (boundaries, decision/state matrices, layer ownership) belong to `inspector` during refinement.
 * Keep it short, focused on a single outcome and user value; if it is a technical story, keep the business rationale in Context and place implementation details in Part B (Technical Comment).
+
+## Sub-tasks (Post-Refinement Lock)
+Run after Dev technical refinement (`builder`) and shift-left test design (`inspector`) resolve open Q&A with PO/SA/BA (Definition of Ready):
+1. **Check existing sub-tasks first**: Fetch current child sub-tasks on the Story so no sub-task is duplicated.
+2. **Propose ordered sub-tasks**: Break work into independently verifiable Dev sub-tasks in dependency order (e.g., schema/migration -> backend/domain -> API/UI) plus QA verification/automation sub-task(s). Use Jira Sub-tasks or plain `*` bullets for completion criteria (never `- [ ]` checkboxes).
+3. **Publish gate**: Present the exact sub-task list (title, concise scope, role) and get explicit user approval before calling Jira create tools. Create only missing sub-tasks.
+* *Done when*: Every confirmed Part B deliverable and `inspector` verification layer maps to an existing or newly created sub-task with zero duplicates.
+
+## Timeboxed Spike Pattern (When Unknowns Block Refinement)
+When `analyst` or `builder` surfaces high-uncertainty technical or architectural unknowns that block estimation or sub-task breakdown, create a dedicated Spike story (or Spike sub-task):
+* **Title**: `Spike - [question to answer]`
+* **Context**: Which uncertainty blocks estimation or implementation and which parent Story/Epic depends on it.
+* **Acceptance criteria**: Exact question(s) to answer, strict timebox (e.g., 1 to 2 days), and required exit artifact (logged decision in `### Decisions`, ADR, or throwaway PoC).
+* **Out of scope**: Production implementation (do not ship spike code directly).

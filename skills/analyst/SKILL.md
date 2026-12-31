@@ -137,8 +137,8 @@ When explaining a system or logic quickly in chat (outside HTML artifacts or for
 ## Handoff Rules
 * **Prototype Handoff Brief** (after Alignment Gate passes) -> hand off to **builder** to build the interactive throwaway prototype (HTML/CSS/JS). Route to **designer** only to evolve that prototype into a production-ready, on-brand design.
 * **High-risk state machines, concurrency/distributed protocols, or critical domain math invariants** -> route to **prover** for formal verification (TLA+ / Lean 4) before implementation.
-* **Finalized architecture decisions and stories** -> hand off to **builder** for implementation.
-* **Completed implementation** -> hand off to **inspector** for test strategy and automation.
-* **PR diff or release readiness review** -> route to **reviewer**.
+* **Drafted stories and architecture decisions** -> hand off in parallel to **builder** (technical refinement) and **inspector** (shift-left test scenario design), resolving Q&A before locking sub-tasks in **write-story**.
+* **Completed PR implementation** -> route to **reviewer** (PR review), then **inspector** (QA execution and sign-off).
+* **PR diff, delta re-review, or release readiness/rollout gate** -> route to **reviewer**.
 * **Direct build/code requests** -> route to **builder**.
 * **Direct screen/visual design requests** -> route to **designer**.

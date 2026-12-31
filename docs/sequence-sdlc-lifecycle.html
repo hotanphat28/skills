@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Role SDLC Handoffs · Sequence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-rule-solid:  #bfc0c0;
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:         'Geist', system-ui, sans-serif;
+      --font-serif:        'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:         'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; min-width: 0; }
+
+    .header { margin-bottom: 2.25rem; }
+
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 62ch;
+    }
+
+    .diagram-container {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    svg { width: 100%; min-width: 1120px; display: block; }
+
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 0.9fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+
+    .card .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.875rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.ink   { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.link  { background: var(--color-link); }
+
+    .card h3 {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .card p, .card ul {
+      color: var(--color-muted);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      list-style: none;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.875rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: rgba(45,49,66,0.35);
+      font-size: 0.75rem;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Sequence · .agents Skill System</p>
+      <h1>Cross-Role SDLC Handoffs</h1>
+      <p class="subtitle">Message sequence across five roles from Story creation through parallel refinement, the Dev / Reviewer / Tester iteration loop, release approval with As-Built sync, and asynchronous post-launch telemetry.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1120 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-sdlc-lifecycle-title sequence-sdlc-lifecycle-desc">
+        <title id="sequence-sdlc-lifecycle-title">Cross-Role SDLC Handoffs</title>
+        <desc id="sequence-sdlc-lifecycle-desc">Sequence diagram tracing twelve handoffs across PO/SA/BA, Dev, Reviewer, Tester, and Production, including a LOOP fragment for PR review, fixups, and QA bug re-testing.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+          <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/>
+          </marker>
+        </defs>
+
+        <!-- Clean paper background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- ===============================================================
+             LIFELINES: 112 · 336 · 560 · 784 · 1008
+             =============================================================== -->
+        <line x1="112" y1="96" x2="112" y2="740" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="336" y1="96" x2="336" y2="740" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="560" y1="96" x2="560" y2="740" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="784" y1="96" x2="784" y2="740" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="1008" y1="96" x2="1008" y2="740" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- ===============================================================
+             ACTIVATION BARS (w=8, all explicitly closed)
+             =============================================================== -->
+        <!-- PO / SA / BA: Discovery, Ticketing, Q&A confirmation, Sub-task lock -->
+        <rect x="108" y="136" width="8" height="200" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Dev: Technical refinement -->
+        <rect x="332" y="148" width="8" height="96" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Dev: Sub-task implementation, PR, fixups -->
+        <rect x="332" y="324" width="8" height="252" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Reviewer: PR review & Delta Re-Review -->
+        <rect x="556" y="436" width="8" height="96" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Reviewer: Release Readiness & Rollout Gate -->
+        <rect x="556" y="632" width="8" height="52" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Tester: Shift-left test design -->
+        <rect x="780" y="192" width="8" height="96" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Tester: QA execution, exploratory & sign-off -->
+        <rect x="780" y="524" width="8" height="116" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <!-- Production: Live deploy & post-launch watch -->
+        <rect x="1004" y="676" width="8" height="52" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+
+        <!-- ===============================================================
+             LOOP COMBINED FRAGMENT: spans Dev · Reviewer · Tester
+             Frame: x=288 y=360 w=544 h=228
+             =============================================================== -->
+        <rect x="288" y="360" width="544" height="228" rx="4"
+              fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <rect x="288" y="360" width="48" height="16" rx="2"
+              fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="312" y="371" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+        <text x="352" y="392" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[until PR + QA approved]</text>
+
+        <!-- ===============================================================
+             MESSAGES M1..M12 (all labels sit in open inter-lifeline gaps, 8px clear)
+             =============================================================== -->
+        <!-- M1: PO/SA/BA -> Dev: Story Part A+B & UI specs -->
+        <line x1="116" y1="148" x2="332" y2="148" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="188" y="128" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="224" y="137" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">STORY + UI</text>
+
+        <!-- M2: PO/SA/BA -> Tester: AC & behavioral specs (shift-left) -->
+        <line x1="116" y1="192" x2="780" y2="192" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="636" y="172" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="672" y="181" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">AC + SPECS</text>
+
+        <!-- M3: Dev -> PO/SA/BA: Tech Q&A / Spike (dashed return) -->
+        <line x1="332" y1="236" x2="116" y2="236" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="184" y="216" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="224" y="225" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">Q&amp;A / SPIKE</text>
+
+        <!-- M4: Tester -> PO/SA/BA: Edge-case Q&A (dashed return) -->
+        <line x1="780" y1="280" x2="116" y2="280" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="640" y="260" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="672" y="269" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">EDGE Q&amp;A</text>
+
+        <!-- M5: PO/SA/BA -> Dev: Lock sub-tasks & Unit split -->
+        <line x1="116" y1="324" x2="332" y2="324" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="176" y="304" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="224" y="313" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LOCK SUB-TASKS</text>
+
+        <!-- M6: Dev -> Reviewer: PR / Fixup commits (inside LOOP) -->
+        <line x1="340" y1="436" x2="556" y2="436" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <rect x="408" y="416" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="448" y="425" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PR / FIXUPS</text>
+
+        <!-- M7: Reviewer -> Dev: PR comments (dashed return, inside LOOP) -->
+        <line x1="556" y1="480" x2="340" y2="480" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="408" y="460" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="448" y="469" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PR COMMENTS</text>
+
+        <!-- M8: Reviewer -> Tester: Approve PR + Delta re-test surface (inside LOOP) -->
+        <line x1="564" y1="524" x2="780" y2="524" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="624" y="504" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="672" y="513" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">APPROVE DELTA</text>
+
+        <!-- M9: Tester -> Dev: Defects via write-bug (dashed return, inside LOOP) -->
+        <line x1="780" y1="568" x2="340" y2="568" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="636" y="548" width="72" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="672" y="557" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WRITE-BUG</text>
+
+        <!-- M10: Tester -> Reviewer: Jira QA Sign-Off -->
+        <line x1="780" y1="632" x2="564" y2="632" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="632" y="612" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="672" y="621" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">QA APPROVED</text>
+
+        <!-- M11: Reviewer -> Production: Release Gate + Ship + As-Built Sync (CORAL HEADLINE) -->
+        <line x1="564" y1="676" x2="1004" y2="676" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="856" y="656" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="896" y="665" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SHIP + SYNC</text>
+
+        <!-- M12: Production -> PO/SA/BA: 30/60/90d Telemetry / Postmortem (async open arrow) -->
+        <line x1="1004" y1="720" x2="116" y2="720" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+        <rect x="848" y="700" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="896" y="709" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">METRICS / RCA</text>
+
+        <!-- ===============================================================
+             ACTOR BOXES (drawn after arrows)
+             =============================================================== -->
+        <!-- 1. PO / SA / BA (input treatment) -->
+        <rect x="40" y="40" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="40" width="144" height="56" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect x="48" y="48" width="36" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text x="66" y="57" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PLAN</text>
+        <text x="112" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PO / SA / BA</text>
+        <text x="112" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">analyst · write-*</text>
+
+        <!-- 2. Dev (backend treatment) -->
+        <rect x="264" y="40" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="264" y="40" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="272" y="48" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+        <text x="292" y="57" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BUILD</text>
+        <text x="336" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Dev</text>
+        <text x="336" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">builder · prover</text>
+
+        <!-- 3. Reviewer (backend treatment) -->
+        <rect x="488" y="40" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="488" y="40" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="496" y="48" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+        <text x="514" y="57" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+        <text x="560" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Reviewer</text>
+        <text x="560" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">reviewer · PR/ship</text>
+
+        <!-- 4. Tester (backend treatment) -->
+        <rect x="712" y="40" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="712" y="40" width="144" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="720" y="48" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+        <text x="734" y="57" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">QA</text>
+        <text x="784" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Tester</text>
+        <text x="784" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">inspector · bug</text>
+
+        <!-- 5. Production (focal accent treatment) -->
+        <rect x="936" y="40" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="936" y="40" width="144" height="56" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="944" y="48" width="36" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="962" y="57" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <text x="1008" y="72" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Production</text>
+        <text x="1008" y="87" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">deploy · as-built</text>
+
+        <!-- ===============================================================
+             LEGEND (horizontal bottom strip)
+             =============================================================== -->
+        <line x1="40" y1="756" x2="1080" y2="756" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="772" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="788" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="60" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal / ship</text>
+
+        <rect x="164" y="784" width="34" height="16" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="181" y="795" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle">LOOP</text>
+        <text x="206" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Iteration fragment</text>
+
+        <line x1="340" y1="792" x2="368" y2="792" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="376" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Primary handoff</text>
+
+        <line x1="496" y1="792" x2="524" y2="792" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="532" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Gate / approve</text>
+
+        <line x1="652" y1="792" x2="680" y2="792" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="688" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Return / feedback</text>
+
+        <line x1="824" y1="792" x2="852" y2="792" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+        <text x="860" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Async telemetry</text>
+
+        <line x1="972" y1="792" x2="1000" y2="792" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="1008" y="796" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Headline ship</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">THREE-AMIGOS REFINEMENT</p>
+        <div class="card-header"><span class="card-dot link"></span><h3>Parallel Dev &amp; QA alignment</h3></div>
+        <p>PO / SA / BA hands Story Part A+B (plus designer UI specs) to Dev and AC / behavioral specs to Tester at the same time. Both return Q&amp;A and Spike triggers before write-story locks ordered sub-tasks and splits Unit vs. QA test ownership.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">ITERATION LOOP</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>Bounded review and defect loop</h3></div>
+        <ul>
+          <li>Dev pushes atomic commits per sub-task and fixup commits</li>
+          <li>Reviewer runs 6-Lens PR Review, then incremental Delta Re-Review</li>
+          <li>Approved deltas carry explicit re-test surfaces to Tester</li>
+          <li>Confirmed bugs route through write-bug back into the same loop</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">SHIP &amp; CLOSE LOOP</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>Release gate, As-Built sync, and telemetry</h3></div>
+        <p>Once Tester posts Jira QA Sign-Off, Reviewer clears the Release Readiness gate (load tests, migrations, rollout, rollback) to ship to Production and trigger write-design-doc As-Built Sync. Production feeds 30/60/90-day outcomes and postmortems back asynchronously.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>sequence · cross-role sdlc handoffs</span>
+      <span>.agents/skills · default skin</span>
+    </div>
+  </div>
+</body>
+</html>

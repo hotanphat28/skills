@@ -11,19 +11,21 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 │   │   ├── SKILL.md
 │   │   ├── REFERENCES.md
 │   │   ├── DOCUMENT-TEMPLATE.md
-│   │   └── ADF.md            Shared Atlassian workflow, Two-Bucket rule, and ADF reference (write-*)
+│   │   ├── ADF.md            Shared Atlassian workflow, Two-Bucket rule, and ADF reference (write-*)
+│   │   └── scripts/
+│   │       └── lint_adf.py   Pre-publish CommonMark/ADF linter and safe auto-fixer
 │   ├── designer/              UI/UX, brand, design systems (Strict Dark Mode & A11y)
 │   │   └── SKILL.md
-│   ├── builder/               Implementation (scope-routed SOLID, DI, Repository, TDD)
+│   ├── builder/               Technical refinement, implementation (SOLID, DI, Repository, TDD), and PR fixups
 │   │   ├── SKILL.md
 │   │   └── REFERENCES.md
-│   ├── inspector/             Testing strategy, integration/contract/E2E automation, security testing
+│   ├── inspector/             Shift-left test design (AC-to-Scenario Matrix), automation, exploratory QA, security testing, QA sign-off
 │   │   └── SKILL.md
 │   ├── prover/                Formal verification: TLA+/PlusCal model checking & Lean 4 theorem proving
 │   │   ├── SKILL.md
 │   │   ├── TLA-PLUS.md
 │   │   └── LEAN4.md
-│   ├── reviewer/              Adversarial PR diff review and release readiness gate
+│   ├── reviewer/              Adversarial PR diff review, delta re-review, and release readiness/rollout gate
 │   │   └── SKILL.md
 │   ├── naval/                 Naval Ravikant persona
 │   │   ├── SKILL.md
@@ -82,10 +84,10 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 |---|---|
 | analyst | analysis, concept architecture, story mapping, OKRs, roadmap, PRD, stories, ADR, report, proposal, plan, security review, code-shape sketches, post-launch review, postmortem |
 | designer | wireframe, prototype, UI, brand, design system, theme |
-| builder | build, implement, code, fix, refactor, deploy, TDD, unit test |
-| inspector | test, coverage, BDD, test automation, security testing, vulnerabilities |
+| builder | technical refinement, build, implement, code, fix, PR comment fixup, refactor, deploy, TDD, unit test, load test |
+| inspector | shift-left test design, scenario matrix, exploratory testing, test automation, BDD, accessibility, security testing, targeted re-test, QA sign-off |
 | prover | TLA+, PlusCal, TLC, Apalache, Lean 4, formal specification, model checking, theorem proving, concurrency/state-machine/math invariants |
-| reviewer | PR review, code diff audit, release readiness, go-live and rollback gate |
+| reviewer | PR review, delta re-review, code diff audit, release readiness, load-test & rollout/rollback gate |
 | naval / tony | "Hey [Name]", coaching, goals, habits, wealth |
 | maker-lyric-video | lyric video, music video with synced text |
 | maker-karaoke-video | karaoke video, sing-along video with timed lyrics highlighting |
@@ -93,11 +95,16 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 | spotlight-clips | vertical spotlight clips, short-form talking-head clips (<=60s, 1080x1920) |
 | numerologist | numerology, life path, birth chart, destiny number, compatibility, Sifu |
 | transfer-context | hand off conversation, package context for a new thread |
-| write-story | JIRA story, user story, acceptance criteria, sub-tasks |
+| write-story | JIRA story, user story, acceptance criteria, timeboxed spike, ordered Dev/QA sub-tasks |
 | write-bug | JIRA bug, defect report, repro steps |
 | write-epic | JIRA epic, capability scope, OKR alignment |
 | write-initiative | JIRA initiative, strategic theme, portfolio epics |
-| write-design-doc | Confluence design doc, customer journey, technical changes |
+| write-design-doc | Confluence design doc, customer journey, technical changes, as-built sync |
+
+## Setup & Cross-Session State
+
+* **Install path**: Skills assume deployment at `~/.agents/skills/` (used by `analyst/scripts/lint_adf.py`). External diagram generation via `diagram-design` is optional; `analyst` falls back automatically to hand-authored SVG when absent.
+* **Canonical Cross-Session State**: Because core skills are explicitly user-invoked, treat **Jira** (Story Q&A/Decisions tables, Part B technical comment, Dev/QA Sub-tasks, QA Sign-Off comment) and **Git PRs** (diffs, review threads, commit SHAs) as the persistent workflow state across fresh sessions. Use `transfer-context` only for in-flight conversational context not yet written to Jira or Git.
 
 ## Software Delivery Lifecycle
 
@@ -105,30 +112,37 @@ Single-agent, multi-skill architecture. Skills are user-invoked for precise cont
 flowchart TD
     Start["Idea / Problem / Request"] --> Analyst["analyst: Depth Router -> Analysis -> 4-Risk Validation Gate"]
 
-    subgraph PlanDesign ["Design & Work Tracking"]
+    subgraph PlanDesign ["Ticketing & UI Gate"]
         Analyst -->|"Prototype Handoff Brief + Alignment Gate"| Proto["builder: Throwaway HTML/CSS/JS Prototype"]
         Proto -->|"Intent Sketch"| Designer["designer: Pencil.dev / 3-Tier Tokens / Design QA Gate"]
-        Analyst -->|"Fresh Session"| Write["write-* + ADF.md (Initiative / Epic / Story / Bug / Design Doc)"]
+        Analyst -->|"Fresh Session"| Write["write-* + ADF.md (Initiative / Epic / Story Part A+B / Design Doc)"]
     end
 
-    subgraph BuildVerify ["Build & Verify"]
-        Designer -->|"Finalized UI Specs"| Build["builder: Scope Router -> DDD + TDD + Unit Tests + AI Evals"]
-        Analyst -->|"ADRs & Behavioral Specs"| Build
+    subgraph RefineLock ["Parallel Refinement & Definition of Ready"]
+        Write -->|"Drafted Story + Part B"| TechRefine["builder: Deep Technical Refinement & Spike Trigger"]
+        Designer -->|"Finalized UI Specs"| TechRefine
+        Write -->|"Story AC + Specs"| TestDesign["inspector: Shift-Left Test Design (AC-to-Scenario Matrix + Layer Split)"]
         Analyst -->|"High-Risk Protocols / Invariants"| Prover["prover: TLA+ Model Checking & Lean 4 Proofs"]
         Prover -->|"Counterexamples / Spec Gaps"| Analyst
-        Prover -->|"Verified Invariants / Assertions"| Build
-        Prover -->|"Concurrency / Property Test Specs"| Inspector
-        Write -->|"Approved Tickets"| Build
-        Build -->|"Code + Unit Tests"| Inspector["inspector: Integration / Contract / E2E / WCAG 2.2 AA / SAST-DAST"]
-        Inspector -->|"Defects / Flaky Root Cause"| Build
+        TechRefine -->|"Technical Q&A / Spikes"| Confirm["PO / SA / BA Confirmation -> Update Part A & B"]
+        TestDesign -->|"Edge-Case Q&A"| Confirm
+        Confirm -->|"Q&A Resolved"| SubTasks["write-story: Lock Ordered Dev & QA Sub-Tasks + Test Matrix"]
     end
 
-    subgraph ReviewShip ["Independent Review & Go-Live"]
-        Build -->|"PR / Diff"| Reviewer["reviewer: 6-Lens PR Review + Release Readiness Gate"]
-        Inspector -->|"QA Verified"| Reviewer
+    subgraph BuildReviewQA ["Build, Review & QA Loop"]
+        SubTasks -->|"Sub-Tasks + Unit Scenarios"| Build["builder: DDD + TDD + Atomic Commits + PR"]
+        Prover -->|"Verified Invariants / Assertions"| Build
+        Build -->|"PR / Fixup Commits"| Reviewer["reviewer: 6-Lens PR Review & Delta Re-Review"]
         Reviewer -->|"Request Changes (Blocker / Major)"| Build
-        Reviewer -->|"Missing Test Coverage"| Inspector
-        Reviewer -->|"Approve & Ship"| Prod["Production"]
+        Reviewer -->|"Approve / Delta Re-Test Surface"| Inspector["inspector: Integration / Contract / E2E / WCAG / SAST-DAST + Exploratory + QA Sign-Off"]
+        Prover -->|"Concurrency / Property Test Specs"| Inspector
+        Inspector -->|"Defects (write-bug)"| Build
+    end
+
+    subgraph ShipSync ["Release & As-Built Sync"]
+        Inspector -->|"QA Approved"| ReleaseGate["reviewer: Release Readiness + Load-Test + Rollout/Rollback Gate"]
+        ReleaseGate -->|"Approve & Ship"| Prod["Production"]
+        Prod -->|"Design Drift"| AsBuilt["write-design-doc: As-Built Sync"]
     end
 
     subgraph Learn ["Close the Loop"]

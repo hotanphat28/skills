@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>End-to-End Skill SDLC · Flowchart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-paper-2:     #ececec;
+      --color-ink:         #2d3142;
+      --color-muted:       #4f5d75;
+      --color-soft:        #5a6580;
+      --color-rule:        rgba(45,49,66,0.12);
+      --color-rule-solid:  #bfc0c0;
+      --color-accent:      #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link:        #2e5aa8;
+      --font-sans:         'Geist', system-ui, sans-serif;
+      --font-serif:        'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:         'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; min-width: 0; }
+
+    .header { margin-bottom: 2.25rem; }
+
+    .header-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      max-width: 60ch;
+    }
+
+    .diagram-container {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    svg { width: 100%; min-width: 1000px; display: block; }
+
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.85fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--color-rule);
+      padding: 1.25rem;
+    }
+
+    .card .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.875rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(45,49,66,0.08);
+    }
+
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.ink   { background: var(--color-ink); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card-dot.coral { background: var(--color-accent); }
+
+    .card h3 {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .card p, .card ul {
+      color: var(--color-muted);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      list-style: none;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.875rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: rgba(45,49,66,0.35);
+      font-size: 0.75rem;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(45,49,66,0.10);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--color-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="header-eyebrow">Flowchart · .agents Skill System</p>
+      <h1>Software Delivery Lifecycle</h1>
+      <p class="subtitle">Decision-gated path from discovery to production and post-launch learning. Parallel technical refinement and shift-left test design resolve ambiguities before sub-tasks lock, and PR review gates manual QA to eliminate double testing.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 1032" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-sdlc-lifecycle-title flow-sdlc-lifecycle-desc">
+        <title id="flow-sdlc-lifecycle-title">Software Delivery Lifecycle</title>
+        <desc id="flow-sdlc-lifecycle-desc">Flowchart showing the nine-node skill SDLC with three decision gates for Q and A resolution, PR review before QA verification, and QA sign-off leading to release and post-launch feedback.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Clean paper background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- ===============================================================
+             ARROWS (drawn first, behind nodes)
+             =============================================================== -->
+        <!-- A1: Start -> Discover & Ticket -->
+        <line x1="500" y1="88" x2="500" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- A2: Discover & Ticket -> Refine & Design Tests -->
+        <line x1="500" y1="176" x2="500" y2="208" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- A3: Refine & Design Tests -> Q&A resolved? -->
+        <line x1="500" y1="264" x2="500" y2="296" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A4: Q&A resolved? NO -> Discover & Ticket (right rail) -->
+        <path d="M 604 340 L 752 340 Q 760 340 760 332 L 760 156 Q 760 148 752 148 L 620 148"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A5: Q&A resolved? YES -> Lock & Build PR -->
+        <line x1="500" y1="384" x2="500" y2="432" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A6: Lock & Build PR -> PR approved? -->
+        <line x1="500" y1="488" x2="500" y2="520" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A7: PR approved? NO -> Lock & Build PR (inner left rail) -->
+        <path d="M 396 564 L 264 564 Q 256 564 256 556 L 256 468 Q 256 460 264 460 L 380 460"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A8: PR approved? YES -> QA Verify -->
+        <line x1="500" y1="608" x2="500" y2="656" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A9: QA Verify -> QA approved? -->
+        <line x1="500" y1="712" x2="500" y2="744" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A10: QA approved? NO -> Lock & Build PR (right lower rail) -->
+        <path d="M 604 788 L 752 788 Q 760 788 760 780 L 760 468 Q 760 460 752 460 L 620 460"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- A11: QA approved? YES -> Release & Learn (coral happy path) -->
+        <line x1="500" y1="832" x2="500" y2="880" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- A12: Release & Learn -> Discover & Ticket (far left dashed feedback loop) -->
+        <path d="M 380 908 L 128 908 Q 120 908 120 900 L 120 156 Q 120 148 128 148 L 380 148"
+              fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- ===============================================================
+             ARROW LABELS (opaque paper masks, 8px clear of strokes & nodes)
+             =============================================================== -->
+        <!-- A4 label -->
+        <rect x="768" y="236" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="816" y="245" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">NO · Q&amp;A/SPIKE</text>
+
+        <!-- A5 label -->
+        <rect x="508" y="400" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="546" y="409" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">YES · LOCK</text>
+
+        <!-- A7 label -->
+        <rect x="168" y="504" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="208" y="513" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">NO · FIXUPS</text>
+
+        <!-- A8 label -->
+        <rect x="508" y="624" width="92" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="554" y="633" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">YES · APPROVE</text>
+
+        <!-- A10 label -->
+        <rect x="768" y="616" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="816" y="625" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">NO · WRITE-BUG</text>
+
+        <!-- A11 label (coral) -->
+        <rect x="508" y="848" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="546" y="857" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">YES · SHIP</text>
+
+        <!-- A12 label -->
+        <rect x="128" y="696" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="176" y="705" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">METRICS / RCA</text>
+
+        <!-- ===============================================================
+             NODES (drawn after arrows)
+             =============================================================== -->
+        <!-- 1. Start oval -->
+        <rect x="408" y="40" width="184" height="48" rx="20" fill="#f5f5f5"/>
+        <rect x="408" y="40" width="184" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Idea / Request</text>
+
+        <!-- 2. Step: Discover & Ticket -->
+        <rect x="380" y="120" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="120" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="144" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Discover &amp; Ticket</text>
+        <text x="500" y="160" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">analyst · designer · write-*</text>
+
+        <!-- 3. Step: Refine & Design Tests -->
+        <rect x="380" y="208" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="208" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="232" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Refine &amp; Design Tests</text>
+        <text x="500" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">builder · inspector · prover</text>
+
+        <!-- 4. Decision: Q&A resolved? -->
+        <polygon points="500,296 604,340 500,384 396,340" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="344" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Q&amp;A resolved?</text>
+
+        <!-- 5. Step: Lock & Build PR -->
+        <rect x="380" y="432" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="432" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="456" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Lock &amp; Build PR</text>
+        <text x="500" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">write-story · builder TDD</text>
+
+        <!-- 6. Decision: PR approved? -->
+        <polygon points="500,520 604,564 500,608 396,564" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="568" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PR approved?</text>
+
+        <!-- 7. Step: QA Verify -->
+        <rect x="380" y="656" width="240" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="380" y="656" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="680" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QA Verify</text>
+        <text x="500" y="696" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">inspector · auto + exploratory</text>
+
+        <!-- 8. Decision: QA approved? -->
+        <polygon points="500,744 604,788 500,832 396,788" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="792" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">QA approved?</text>
+
+        <!-- 9. End oval (coral focal): Release & Learn -->
+        <rect x="380" y="880" width="240" height="56" rx="20" fill="#f5f5f5"/>
+        <rect x="380" y="880" width="240" height="56" rx="20" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="500" y="904" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Release &amp; Learn</text>
+        <text x="500" y="920" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">reviewer · as-built · analyst</text>
+
+        <!-- ===============================================================
+             LEGEND (horizontal bottom strip)
+             =============================================================== -->
+        <line x1="40" y1="964" x2="960" y2="964" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="980" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+
+        <rect x="40" y="996" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="72" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Start / end (oval)</text>
+
+        <rect x="200" y="996" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="232" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Step (rectangle)</text>
+
+        <polygon points="364,1002 376,996 388,1002 376,1008" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="396" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Gate (diamond)</text>
+
+        <line x1="516" y1="1002" x2="544" y2="1002" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <text x="552" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Ship happy path</text>
+
+        <line x1="672" y1="1002" x2="700" y2="1002" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="708" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Loop / branch</text>
+
+        <line x1="816" y1="1002" x2="844" y2="1002" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="852" y="1005" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Post-launch loop</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">SHIFT-LEFT REFINEMENT</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>Resolve ambiguity before locking sub-tasks</h3></div>
+        <p>Dev deep technical analysis (builder) and shift-left test scenario design (inspector) run in parallel against the drafted Story. High-uncertainty unknowns spin off as a timeboxed Spike so Dev and QA sub-tasks lock only once Q&amp;A clears.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">GATE ORDER</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>PR review before manual QA</h3></div>
+        <ul>
+          <li>Automated CI suites run on every PR push</li>
+          <li>Reviewer clears logic, security, and migration risks first</li>
+          <li>QA executes locked scenarios plus an exploratory charter on the approved diff</li>
+          <li>Post-fix changes return via Delta Re-Review and targeted re-test</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">STATE &amp; CLOSURE</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>Jira + Git PR hold live state</h3></div>
+        <p>Story Q&amp;A tables, Part B technical plans, ordered sub-tasks, PR threads, and QA sign-off comments persist workflow state across fresh sessions. Post-release, As-Built Sync and 30/60/90-day reviews close the loop.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>flowchart · end-to-end skill sdlc</span>
+      <span>.agents/skills · default skin</span>
+    </div>
+  </div>
+</body>
+</html>

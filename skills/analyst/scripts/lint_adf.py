@@ -27,10 +27,11 @@ from pathlib import Path
 
 GENERIC_JIRA_KEY_RE = re.compile(r"\b([A-Z]{2,10})-\d+\b")
 NON_JIRA_PREFIXES = frozenset({
-    "AES", "ANSI", "ASCII", "BASE", "COVID", "CVE", "ECMA", "FIPS",
-    "GDPR", "HIPAA", "HTTP", "HTTPS", "IEC", "IEEE", "ISO", "JWT",
-    "NIST", "OAUTH", "OWASP", "PCI", "RFC", "RSA", "SHA", "SOC",
-    "SQL", "SSL", "TLS", "UTF", "UUID", "WCAG", "XML",
+    "AC", "ADR", "AES", "ANSI", "ASCII", "BASE", "BR", "COVID", "CVE",
+    "ECMA", "FIPS", "GDPR", "HIPAA", "HTTP", "HTTPS", "IEC", "IEEE",
+    "INV", "ISO", "JWT", "LIVE", "NFR", "NIST", "OAUTH", "OWASP", "PCI",
+    "PR", "REQ", "RFC", "RSA", "SHA", "SOC", "SQL", "SSL", "TC", "THM",
+    "TLS", "UTF", "UUID", "WCAG", "XML",
 })
 
 WIKI_HEADING_RE = re.compile(r"^h[1-6]\.\s+")
@@ -415,6 +416,8 @@ def main() -> int:
     errors = [i for i in issues if i.severity == "ERROR"]
     warns = [i for i in issues if i.severity == "WARN"]
 
+    report_stream = sys.stderr if (args.fix and path is None) else sys.stdout
+
     if args.as_json:
         payload = {
             "mode": args.mode,
@@ -422,15 +425,15 @@ def main() -> int:
             "warnings": len(warns),
             "issues": [asdict(i) for i in issues],
         }
-        print(json.dumps(payload, indent=2))
+        print(json.dumps(payload, indent=2), file=report_stream)
     else:
         if not issues:
-            print(f"OK ({args.mode}): 0 errors, 0 warnings.")
+            print(f"OK ({args.mode}): 0 errors, 0 warnings.", file=report_stream)
         else:
             for item in issues:
                 loc = f"L{item.line}" if item.line > 0 else "TITLE"
-                print(f"[{item.severity}] {loc} ({item.rule}): {item.message}")
-            print(f"\nSummary ({args.mode}): {len(errors)} error(s), {len(warns)} warning(s).")
+                print(f"[{item.severity}] {loc} ({item.rule}): {item.message}", file=report_stream)
+            print(f"\nSummary ({args.mode}): {len(errors)} error(s), {len(warns)} warning(s).", file=report_stream)
 
     return 1 if errors else 0
 

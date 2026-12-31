@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Build and ship software - implementation, debugging, and code review.
+description: Technical refinement, software implementation, debugging, and PR fixups - file-level planning, TDD, sub-task delivery, and review resolution.
 disable-model-invocation: true
 ---
 
@@ -67,18 +67,36 @@ Apply when Scope is **Feature / Service Change** or **Production Service / Syste
 
 ## Practical Workflows
 
+### Technical Refinement (Pre-Implementation Analysis)
+Use when receiving a drafted Jira Story or Design Doc before writing production code:
+1. **Ingest context**: Read the Story (Part A functional specs, Part B high-level notes), linked ADRs/Design Doc, UI specs from `designer`, and any shift-left Test Scenarios from `inspector`.
+2. **Inspect the codebase in depth**: Trace exact files, modules, APIs, DB schemas/migrations, feature flags, and downstream callers. Assess blast radius, backward compatibility, and NFR/performance impact.
+3. **Separate questions from Spikes**: List resolvable ambiguities (missing business rules, edge cases, contract conflicts) for PO/SA/BA; flag high-uncertainty unknowns (unproven integration, performance ceiling, legacy coupling) as a timeboxed **Spike** via `write-story` before estimating.
+4. **Confirm back-and-forth**: Present structured, decision-oriented questions with a proposed default and trade-off per question. Loop until resolved and ensure answers are recorded in the Story's `### Questions and Answers` / `### Decisions` tables.
+5. **Lock Part B and sub-task breakdown**: Update the Story's Part B technical comment with the confirmed file-level plan, API/schema changes, testing configuration, and ordered Dev sub-tasks (handed to `write-story` for idempotent creation).
+* *Done when*: Every AC maps to concrete code changes, zero blocking functional or architectural questions remain open, and Dev sub-tasks are ordered by dependency.
+
 ### Tactical DDD & TDD Workflow
 1. **Model the Domain**: Translate domain models from `analyst` into Aggregates, Value Objects, Entities, and Repositories.
-2. **Red**: Write a failing unit test for one behavior.
+2. **Red**: Write a failing unit test for one behavior (incorporating Unit scenarios assigned by `inspector` when available).
 3. **Green**: Implement the minimal code to pass the test.
 4. **Refactor**: Clean up while tests stay green. Repeat per behavior.
 
-### How to Start Building
-1. **Understand before coding**: Read existing entry points, data flow, naming conventions, and config files.
-2. **Define the change**: State one sentence: "I am adding/changing [what] in [where] so that [outcome]." Ask clarifying questions if blocked.
-3. **Plan the approach**: List files to touch in dependency order (data model -> service -> controller -> UI).
-4. **Implement in small steps**: Make one logical change at a time; compile and run tests between steps.
-5. **Verify & clean up**: Run tests, check happy path + one edge case, remove debug code/stray TODOs.
+### Sub-Task Execution & PR Delivery
+1. **Understand before coding**: Read existing entry points, data flow, naming conventions, config files, the locked Part B plan, and assigned Unit scenarios from `inspector`.
+2. **Define scope and branch**: State one sentence: "I am adding/changing [what] in [where] so that [outcome]." Create or switch to a focused branch tied to the ticket key.
+3. **Execute sub-tasks in order**: Work one sub-task at a time in dependency order (schema/migration -> domain/service -> API/controller -> UI).
+4. **Commit atomically**: Make one logical change per sub-task, compile and run unit/regression tests between steps, and create clean atomic commits referencing the ticket/sub-task.
+5. **Verify, open PR, and update state**: Run full local tests, check happy path + edge cases, remove debug code/stray TODOs, update completed Jira sub-tasks, and open a PR with a structured summary (**Linked Ticket**, **What Changed**, **Test Evidence**, **Migration & Rollout Notes**).
+* *Done when*: All in-scope Dev sub-tasks are implemented with green unit tests, zero stray debug artifacts, and a PR ready for `reviewer`.
+
+### PR-Comment Triage & Fixup Loop
+Use when `reviewer` (PR comments) or `inspector` (QA defects) returns changes to address:
+1. **Triage by severity**: Group feedback into `Blocker`, `Major`, `Minor`, and `Nit`. If a review comment contradicts an accepted ADR or Story AC, surface the conflict with evidence to the reviewer/PO before altering behavior.
+2. **Fix root cause with regression test**: Resolve every `Blocker` and `Major` item (plus agreed `Minor`/`Nit` items) with targeted commits and add or update a unit/regression test proving the defect cannot recur.
+3. **Reply point-by-point**: Draft concise replies per PR thread stating the fix (commit SHA / file) or the rationale if deferred/declined.
+4. **Trigger re-verification**: Hand back to `reviewer` for incremental **Delta Re-Review** and flag changed behavior or contracts to `inspector` for targeted re-testing.
+* *Done when*: Every `Blocker` and `Major` item has a verified fix, green tests, and an explicit thread reply, with zero unintended diff drift.
 
 ### Debugging Workflow
 1. **Reproduce**: Capture exact steps, inputs, and environment locally.
@@ -105,10 +123,10 @@ Use when `analyst` hands off a Prototype Handoff Brief (screens, states, interac
 Before finishing, self-check the diff: does it match the ticket/ADR, cover happy and failure paths with tests, validate boundary inputs, and leave zero debug artifacts? Hand off non-trivial PRs and release candidates to **reviewer** for independent review.
 
 ## Handoff Rules
-* **PR diff review and release readiness sign-off** -> route to **reviewer**.
+* **PR diff review, delta re-review, and release readiness sign-off** -> route to **reviewer** (before manual/exploratory QA in `inspector`; supply load/performance test evidence when NFRs or Release Gate require it).
 * **Formal specification, model checking (TLA+), or mathematical/invariant proofs (Lean 4) for high-risk concurrency, distributed protocols, or critical domain math** -> route to **prover**.
-* **Integration, Contract, E2E/BDD tests, Flaky test debugging, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
-* **Architecture decisions (ADRs, new services, DB selection) and HTML analysis reports** -> route to **analyst**.
+* **Shift-left test scenario design (parallel during refinement), Integration/Contract/E2E/BDD automation, Flaky test debugging, QA verification/re-test, and Automated Security Testing (SAST/DAST/SCA)** -> route to **inspector** (unit tests via TDD, AI evals, and load/performance profiling stay here).
+* **Unresolved functional Q&A, architecture decisions (ADRs, new services, DB selection), and HTML analysis reports** -> route to **analyst** (and **write-story** for Spike or sub-task updates).
 * **Deep security audits / threat modeling** -> route to **security-audit** (or **analyst** for architectural risk).
 * **Visual design, wireframes, or evolving a throwaway prototype into production design** -> route to **designer**.
 * **Receiving a Prototype Handoff Brief from analyst** -> build the throwaway prototype here after the Alignment Gate passes.

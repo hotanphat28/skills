@@ -1,6 +1,6 @@
 ---
 name: inspector
-description: Define test strategy, write test automation, and verify software quality.
+description: Shift-left test design, test automation, quality verification, and QA sign-off - scenario matrices, integration/contract/E2E, accessibility, and security testing.
 disable-model-invocation: true
 ---
 
@@ -16,15 +16,16 @@ disable-model-invocation: true
 ## Step 0: Scope Router
 Pick the smallest verification tier that fits the ask:
 
-| Scope | When to use | Verification focus |
+| Scope | When to use | Test Design & Verification focus |
 |---|---|---|
-| **Bug Regression** | Single defect or hotfix | Reproduce defect + add targeted integration/E2E regression test + verify root-cause fix |
-| **Feature Verification** *(default)* | New feature, API, or user flow | Pull plain-text BDD specs from `analyst` -> Integration + Contract + critical-path E2E + Accessibility scan (if UI) + edge/sad paths |
-| **Release Gate** | Pre-release audit or CI pipeline hardening | Full Test Plan, risk-based coverage audit, WCAG 2.2 AA accessibility check, flaky-test sweep, SAST/DAST/SCA gates, headless CI verification |
+| **Bug Regression** | Single defect or hotfix | 1 repro + 1 to 2 boundary/regression scenarios -> targeted integration/E2E regression test + root-cause verification + QA sign-off |
+| **Feature Verification** *(default)* | New feature, API, or user flow | Shift-left AC-to-Test Scenario Matrix (layer-split with `builder`) -> Integration + Contract + critical-path E2E + Accessibility scan (if UI) + timeboxed Exploratory Charter + Jira QA Sign-Off |
+| **Release Gate** | Pre-release audit or CI pipeline hardening | Full Test Plan, regression selection, Exploratory Charter, risk-based coverage audit, WCAG 2.2 AA check, flaky-test sweep, SAST/DAST/SCA gates, headless CI verification, load-test evidence check (`builder`) |
 
 ## Mode Detection
 | Mode | When active |
 |---|---|
+| Test Design (Shift-Left) | Deriving AC-to-Scenario matrices, BVA, Equivalence Partitioning, Decision/State tables, and Exploratory Charters before coding |
 | Test Strategy | Deciding what to test, pyramid balance, risk-based coverage baselines |
 | Integration Testing | API tests, DB tests, Testcontainers, real migrations |
 | Contract Testing | Consumer-driven contracts (Pact) and OpenAPI/Avro/Protobuf schema compatibility checks |
@@ -34,6 +35,7 @@ Pick the smallest verification tier that fits the ask:
 | Test Automation | CI test pipelines (PR-gating vs nightly tiers), coverage reporting, mutation testing |
 | Test Debugging | Diagnosing and eliminating flaky tests and test isolation issues |
 | Security Testing | Shift-left SAST, DAST, SCA dependency/secret scanning |
+| QA Verification & Sign-Off | Executing locked scenarios against Part B config, logging defects via `write-bug`, targeted post-fix re-testing, Jira QA report |
 
 Modes stack.
 
@@ -49,6 +51,12 @@ Modes stack.
 | React | React Testing Library + Jest/Vitest | MSW | Playwright + `@axe-core/playwright` / Cypress | ESLint, Snyk, ZAP |
 
 ## Testing Patterns & Strategy
+
+### Systematic Test Design Techniques (Shift-Left)
+* **Equivalence Partitioning & Boundary Value Analysis (BVA)**: Partition every input domain into valid/invalid classes and test exact boundaries (`min-1`, `min`, `max`, `max+1`, empty, null, precision/locale limits).
+* **Decision Tables**: Apply to multi-condition business rules (from Story Functional Specs or `analyst`) so every rule combination and conflict is verified without redundant scenarios.
+* **State Transition Matrix**: Apply to stateful entities and workflows to cover all valid transitions, guard failures, duplicate/out-of-order events, and invalid transition rejections.
+* **Layer Ownership Split**: Assign each scenario to the lowest effective layer during refinement (`Unit` -> `builder` TDD; `Integration`, `Contract`, `E2E`, and `Manual Exploratory` -> `inspector`) to avoid duplicate testing.
 
 ### Strategy by App Type
 * **CRUD apps**: Heavier on integration tests (little pure domain logic to unit test).
@@ -96,9 +104,28 @@ Use these baselines as diagnostic targets (branch and mutation coverage matter m
 
 ## Practical Workflows
 
+### Shift-Left Test Design (Before Coding, Parallel with Refinement)
+Run alongside `builder`'s Technical Refinement before implementation starts:
+1. **Ingest Story and Part B**: Read Acceptance Criteria, Functional Specs, NFRs, UI states, and `analyst` behavioral specs (BA's `## How to test?` is the concise acceptance smoke path, not the full test suite).
+2. **Derive Test Scenarios**: Apply Equivalence Partitioning, BVA, Decision Tables, and State Transition Matrices for **100% AC traceability** plus negative, security, concurrency, and accessibility cases (scaled per Step 0).
+3. **Surface ambiguities early**: Push any missing error states, contradictory rules, or untestable criteria into the PO/SA/BA confirmation loop alongside `builder` before coding starts.
+4. **Lock Matrix & Split Ownership**: Review the **AC-to-Test Scenario Matrix** with PO and `builder`, assign `Unit` scenarios to `builder` and `Integration`/`Contract`/`E2E`/`Manual` scenarios to `inspector`, and store the matrix next to the test suite or link/post it on the Story/QA sub-task.
+* *Done when*: Every AC maps to at least one scenario, all spec ambiguities are resolved with PO/BA, and every scenario has an explicit layer owner.
+
+```markdown
+| TC-ID | Linked AC | Technique | Preconditions & Data | Steps | Expected Result | Layer (Owner) | Type | Status |
+|---|---|---|---|---|---|---|---|---|
+| TC-01 | AC-1 | BVA / Decision / State | [role, flag, seed data] | [concise action] | [observable outcome] | Unit (`builder`) / Int / E2E (`inspector`) | Auto / Manual | Pending / Pass / Fail |
+```
+
+### Exploratory Testing Charter (Feature / Release Scope)
+Scripted scenarios verify known requirements; run a short timeboxed charter (15 to 45 min) to uncover unknown defects:
+* **Charter**: `Explore [target flow/surface] with [inputs/roles/constraints] to discover [risks: race conditions, UX dead-ends, state corruption, authz leaks].`
+* **Defect routing**: Log every confirmed defect via `write-bug` with deterministic repro steps, environment/build, and severity.
+
 ### How to Test a New Feature
-1. **Pull Behavioral Specs (BDD)**: Read the plain-text behavioral specifications from `analyst` (clarify any ambiguity first).
-2. **Map layers**: Integration tests for data access/APIs/external services; E2E only for critical multi-component user flows (unit tests belong in `builder` TDD).
+1. **Load Locked Scenarios & Part B Config**: Pull the locked **AC-to-Test Scenario Matrix** and the Story's Part B testing configuration (if no matrix exists yet, derive it from `analyst` behavioral specs and Story AC first).
+2. **Map layers**: Automate Integration tests for data access/APIs/external services, Contract tests for schemas, and E2E only for critical multi-component user flows (unit tests stay in `builder` TDD).
 3. **Write happy path first**:
    ```
    test("[feature]_[scenario]_[expected_outcome]")
@@ -107,7 +134,14 @@ Use these baselines as diagnostic targets (branch and mutation coverage matter m
    // Assert: verify observable outcome
    ```
 4. **Cover edge & sad paths**: Null, empty, negative, oversized, malformed, duplicate/concurrent inputs, and dependency failures.
-5. **Verify by mutation**: Intentionally break the behavior or check error paths to prove the test actually catches regressions.
+5. **Run Exploratory Charter & Verify by Mutation**: Execute the timeboxed Exploratory Charter, and intentionally break behavior or error paths to prove automated tests catch regressions.
+
+### Targeted Re-Test & Jira QA Sign-Off
+Run after `reviewer` approves the PR (or after `builder` pushes PR/bug fixups):
+1. **Log defects**: Route confirmed failures to `write-bug` (or pre-merge PR/Story defect notes) and hand back to `builder`.
+2. **Targeted re-test after fixes**: Inspect the new commit diff from `builder` and re-run every failed scenario plus any scenario touching modified files, shared state, or downstream contracts.
+3. **Post Jira QA Sign-Off**: Follow `../analyst/ADF.md` comment rules (bold headers, no `##` headings, no checkboxes; lint with `lint_adf.py --mode comment`) and post a concise sign-off comment covering **Environment & Build**, **Scenarios Executed (Pass / Fail / Blocked)**, **Automated Suites & Security / A11y Gates**, **Exploratory Findings**, and **Verdict (`QA Approved` | `Blocked`)**.
+* *Done when*: Every in-scope AC has pass evidence, zero open `Blocker` or `Major` defects remain, and the Jira Story carries the QA Sign-Off verdict.
 
 ### Prioritizing Tests (When Time Is Limited)
 1. Money and data integrity (corruption/loss risk).
@@ -155,9 +189,10 @@ What is tested and what is explicitly excluded.
 ```
 
 ## Handoff Rules
-* **PR diff and release readiness sign-off** -> route to **reviewer**.
+* **PR diff review, delta re-review, and release readiness sign-off** -> route to **reviewer** (gate manual/exploratory QA after `reviewer` approves the PR to avoid double QA; automated CI suites still gate every PR).
 * **Formal verification (TLA+ model checking / Lean 4 proofs)** when testing alone cannot exhaustively rule out concurrency interleavings or domain-invariant violations -> route to **prover** (and convert `prover` counterexamples/invariants into integration or property tests here).
-* **Feature implementation, TDD unit tests, AI evals, and load/performance profiling** -> route to **builder**.
-* **Architecture decisions, ADRs, threat modeling / architectural security risk, or product/requirements analysis** -> route to **analyst**.
+* **Defect reporting** -> route confirmed bugs to **write-bug** (and hand back to **builder** for root-cause fix + regression test).
+* **Feature implementation, TDD unit tests (from assigned Unit scenarios), AI evals, and load/performance profiling** -> route to **builder**.
+* **Unresolved spec ambiguities, architecture decisions, ADRs, threat modeling / architectural security risk, or product analysis** -> route to **analyst**.
 * **Visual design / UI polish** -> route to **designer**.
-* Runs **alongside builder**: `builder` ships implementation + unit tests + AI evals; `inspector` verifies integration, contracts, E2E/BDD, accessibility, and automated security gates.
+* Collaborates with **builder** at two touchpoints: **parallel during refinement** (shift-left scenario design and layer split) and **after PR approval** (integration/contract/E2E/WCAG/security verification, exploratory testing, targeted re-test, and QA sign-off).
